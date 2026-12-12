@@ -32,6 +32,7 @@ jobs:
       - name: Test the ranking logic
         run: node --test scripts/model.test.mjs
       - name: Collect the weekly snapshot
+        if: github.event_name != 'push'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/collect.mjs

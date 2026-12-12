@@ -101,7 +101,7 @@ async function showWeek(entry) {
   } catch {
     if (request !== requestId) return;
     if (current) weekSelector.value = current.week;
-    status.textContent = strings.loadError;
+    status.textContent = current ? strings.snapshotError : strings.loadError;
   }
 }
 
