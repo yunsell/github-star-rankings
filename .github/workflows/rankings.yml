@@ -1,0 +1,77 @@
+name: Update GitHub star rankings
+
+on:
+  schedule:
+    - cron: '17 5 * * 6'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: github-star-rankings-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.save.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Test the ranking logic
+        run: node --test scripts/model.test.mjs
+      - name: Collect the weekly snapshot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/collect.mjs
+      - name: Update the English and Korean rankings
+        run: |
+          node scripts/render.mjs
+          node scripts/render.mjs --check
+      - name: Save the rankings
+        id: save
+        run: |
+          git diff --check
+          git add -- README.md README.ko.md docs/index.html docs/ko.html docs/data/
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update weekly GitHub star rankings'
+            git push origin HEAD:main
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.update.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

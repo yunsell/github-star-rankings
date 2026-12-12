@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="전 세계 공개 GitHub 저장소의 누적 스타 순위와 주간 증감을 확인하고 지난 주 기록을 찾아보세요.">
+  <meta property="og:title" content="GitHub 스타 순위">
+  <meta property="og:description" content="전 세계 공개 GitHub 저장소의 누적 스타 순위와 주간 증감을 확인하고 지난 주 기록을 찾아보세요.">
+  <link rel="canonical" href="https://yunsell.github.io/github-star-rankings/ko.html">
+  <link rel="alternate" hreflang="en" href="https://yunsell.github.io/github-star-rankings/">
+  <link rel="alternate" hreflang="ko" href="https://yunsell.github.io/github-star-rankings/ko.html">
+  <link rel="alternate" hreflang="x-default" href="https://yunsell.github.io/github-star-rankings/">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+  <title>GitHub 스타 순위</title>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav aria-label="관련 링크">
+        <a href="https://github.com/yunsell/github-star-rankings/blob/main/README.ko.md">GitHub</a>
+        <a id="language" href="./" hreflang="en" lang="en">English</a>
+      </nav>
+      <h1>GitHub 스타 순위</h1>
+      <p>전 세계 공개 GitHub 저장소의 누적 스타 순위와 주간 증감을 확인하고 지난 주 기록을 찾아보세요.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="board-title" class="board">
+      <div id="filters" class="filters" hidden>
+        <div class="boards">
+          <button type="button" id="total" aria-pressed="true">누적 순위</button>
+          <button type="button" id="weekly" aria-pressed="false">주간 증감</button>
+        </div>
+        <label>집계일 (UTC)<select id="week"></select></label>
+        <label>저장소 검색<input id="search" type="search" placeholder="저장소명, 소유자 또는 언어"></label>
+      </div>
+      <div class="board-heading">
+        <h2 id="board-title">누적 스타 상위 10개</h2>
+        <p id="status" role="status">2026년 12월 12일 UTC</p>
+      </div>
+      <p id="empty" hidden></p>
+      <table id="ranks" aria-labelledby="board-title">
+        <thead><tr><th scope="col">순위</th><th scope="col">저장소</th><th scope="col">스타</th><th scope="col">증감</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><th scope="row"><a href="https://github.com/codecrafters-io/build-your-own-x">codecrafters-io/build-your-own-x</a><small>Markdown</small></th><td>568,768</td><td>—</td></tr>
+          <tr><td>2</td><th scope="row"><a href="https://github.com/sindresorhus/awesome">sindresorhus/awesome</a></th><td>551,264</td><td>—</td></tr>
+          <tr><td>3</td><th scope="row"><a href="https://github.com/public-apis/public-apis">public-apis/public-apis</a><small>Python</small></th><td>504,371</td><td>—</td></tr>
+          <tr><td>4</td><th scope="row"><a href="https://github.com/morluto/rea">morluto/rea</a><small>TypeScript</small></th><td>496,806</td><td>—</td></tr>
+          <tr><td>5</td><th scope="row"><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp/freeCodeCamp</a><small>TypeScript</small></th><td>460,185</td><td>—</td></tr>
+          <tr><td>6</td><th scope="row"><a href="https://github.com/EbookFoundation/free-programming-books">EbookFoundation/free-programming-books</a><small>Python</small></th><td>403,657</td><td>—</td></tr>
+          <tr><td>7</td><th scope="row"><a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a><small>TypeScript</small></th><td>396,023</td><td>—</td></tr>
+          <tr><td>8</td><th scope="row"><a href="https://github.com/donnemartin/system-design-primer">donnemartin/system-design-primer</a><small>Python</small></th><td>380,089</td><td>—</td></tr>
+          <tr><td>9</td><th scope="row"><a href="https://github.com/nilbuild/developer-roadmap">nilbuild/developer-roadmap</a><small>TypeScript</small></th><td>373,714</td><td>—</td></tr>
+          <tr><td>10</td><th scope="row"><a href="https://github.com/jwasham/coding-interview-university">jwasham/coding-interview-university</a></th><td>365,658</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="snapshot"><a id="snapshot" href="data/2026-12-07.json">집계 데이터 (JSON)</a></p>
+    </section>
+    <details class="method" id="method">
+      <summary>집계 기준</summary>
+      <p>누적 순위는 GitHub 검색에서 포크를 제외한 전 세계 공개 저장소 중 스타가 가장 많은 100개를 집계합니다. <a href="https://docs.github.com/en/rest/search/search#search-repositories">GitHub Search API</a></p>
+      <p>주간 증감은 연속 두 주에 모두 포함된 저장소의 스타 수를 비교합니다. 누적 상위 100개와 함께 최근 30일(UTC) 안에 생성되고 스타가 10개 이상인 공개 저장소 중 포크를 제외한 스타 상위 최대 100개를 추적합니다.</p>
+      <p>GitHub Actions가 매주 토요일 14:17(한국 시간)에 집계합니다. 스타 수는 집계 시점의 GitHub 검색 인덱스를 기준으로 합니다.</p>
+    </details>
+  </main>
+</body>
+</html>

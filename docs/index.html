@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the most-starred public GitHub repositories worldwide, compare weekly star changes, and browse past rankings.">
+  <meta property="og:title" content="GitHub Star Rankings">
+  <meta property="og:description" content="Explore the most-starred public GitHub repositories worldwide, compare weekly star changes, and browse past rankings.">
+  <link rel="canonical" href="https://yunsell.github.io/github-star-rankings/">
+  <link rel="alternate" hreflang="en" href="https://yunsell.github.io/github-star-rankings/">
+  <link rel="alternate" hreflang="ko" href="https://yunsell.github.io/github-star-rankings/ko.html">
+  <link rel="alternate" hreflang="x-default" href="https://yunsell.github.io/github-star-rankings/">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+  <title>GitHub Star Rankings</title>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav aria-label="Related links">
+        <a href="https://github.com/yunsell/github-star-rankings">GitHub</a>
+        <a id="language" href="ko.html" hreflang="ko" lang="ko">한국어</a>
+      </nav>
+      <h1>GitHub Star Rankings</h1>
+      <p>Explore the most-starred public GitHub repositories worldwide, compare weekly star changes, and browse past rankings.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="board-title" class="board">
+      <div id="filters" class="filters" hidden>
+        <div class="boards">
+          <button type="button" id="total" aria-pressed="true">Most starred</button>
+          <button type="button" id="weekly" aria-pressed="false">Weekly change</button>
+        </div>
+        <label>Snapshot (UTC)<select id="week"></select></label>
+        <label>Find a repository<input id="search" type="search" placeholder="Repository, owner, or language"></label>
+      </div>
+      <div class="board-heading">
+        <h2 id="board-title">Top 10 most-starred repositories</h2>
+        <p id="status" role="status">Dec 12, 2026 UTC</p>
+      </div>
+      <p id="empty" hidden></p>
+      <table id="ranks" aria-labelledby="board-title">
+        <thead><tr><th scope="col">Rank</th><th scope="col">Repository</th><th scope="col">Stars</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><th scope="row"><a href="https://github.com/codecrafters-io/build-your-own-x">codecrafters-io/build-your-own-x</a><small>Markdown</small></th><td>568,768</td><td>—</td></tr>
+          <tr><td>2</td><th scope="row"><a href="https://github.com/sindresorhus/awesome">sindresorhus/awesome</a></th><td>551,264</td><td>—</td></tr>
+          <tr><td>3</td><th scope="row"><a href="https://github.com/public-apis/public-apis">public-apis/public-apis</a><small>Python</small></th><td>504,371</td><td>—</td></tr>
+          <tr><td>4</td><th scope="row"><a href="https://github.com/morluto/rea">morluto/rea</a><small>TypeScript</small></th><td>496,806</td><td>—</td></tr>
+          <tr><td>5</td><th scope="row"><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp/freeCodeCamp</a><small>TypeScript</small></th><td>460,185</td><td>—</td></tr>
+          <tr><td>6</td><th scope="row"><a href="https://github.com/EbookFoundation/free-programming-books">EbookFoundation/free-programming-books</a><small>Python</small></th><td>403,657</td><td>—</td></tr>
+          <tr><td>7</td><th scope="row"><a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a><small>TypeScript</small></th><td>396,023</td><td>—</td></tr>
+          <tr><td>8</td><th scope="row"><a href="https://github.com/donnemartin/system-design-primer">donnemartin/system-design-primer</a><small>Python</small></th><td>380,089</td><td>—</td></tr>
+          <tr><td>9</td><th scope="row"><a href="https://github.com/nilbuild/developer-roadmap">nilbuild/developer-roadmap</a><small>TypeScript</small></th><td>373,714</td><td>—</td></tr>
+          <tr><td>10</td><th scope="row"><a href="https://github.com/jwasham/coding-interview-university">jwasham/coding-interview-university</a></th><td>365,658</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="snapshot"><a id="snapshot" href="data/2026-12-07.json">Snapshot JSON</a></p>
+    </section>
+    <details class="method" id="method">
+      <summary>How the rankings work</summary>
+      <p>The total ranking covers the 100 most-starred public, non-fork repositories in GitHub Search. <a href="https://docs.github.com/en/rest/search/search#search-repositories">GitHub Search API</a></p>
+      <p>Weekly change compares star counts for repositories seen in two consecutive weekly snapshots. Each snapshot tracks the global top 100 and up to 100 of the most-starred public, non-fork repositories created in the last 30 UTC calendar days with at least 10 stars.</p>
+      <p>GitHub Actions collects a snapshot on Saturdays at 05:17 UTC. GitHub Search counts reflect its index at collection time.</p>
+    </details>
+  </main>
+</body>
+</html>

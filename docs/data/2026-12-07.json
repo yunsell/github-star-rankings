@@ -1,0 +1,1207 @@
+{
+  "week": "2026-12-07",
+  "collectedAt": "2026-12-12T05:07:15.780Z",
+  "topCount": 100,
+  "repositories": [
+    {
+      "id": 132750724,
+      "name": "codecrafters-io/build-your-own-x",
+      "stars": 568768,
+      "language": "Markdown"
+    },
+    {
+      "id": 21737465,
+      "name": "sindresorhus/awesome",
+      "stars": 551264,
+      "language": null
+    },
+    {
+      "id": 54346799,
+      "name": "public-apis/public-apis",
+      "stars": 504371,
+      "language": "Python"
+    },
+    {
+      "id": 1209966933,
+      "name": "morluto/rea",
+      "stars": 496806,
+      "language": "TypeScript"
+    },
+    {
+      "id": 28457823,
+      "name": "freeCodeCamp/freeCodeCamp",
+      "stars": 460185,
+      "language": "TypeScript"
+    },
+    {
+      "id": 13491895,
+      "name": "EbookFoundation/free-programming-books",
+      "stars": 403657,
+      "language": "Python"
+    },
+    {
+      "id": 1103012935,
+      "name": "openclaw/openclaw",
+      "stars": 396023,
+      "language": "TypeScript"
+    },
+    {
+      "id": 83222441,
+      "name": "donnemartin/system-design-primer",
+      "stars": 380089,
+      "language": "Python"
+    },
+    {
+      "id": 85077558,
+      "name": "nilbuild/developer-roadmap",
+      "stars": 373714,
+      "language": "TypeScript"
+    },
+    {
+      "id": 60493101,
+      "name": "jwasham/coding-interview-university",
+      "stars": 365658,
+      "language": null
+    },
+    {
+      "id": 36633370,
+      "name": "awesome-selfhosted/awesome-selfhosted",
+      "stars": 345407,
+      "language": null
+    },
+    {
+      "id": 1148788086,
+      "name": "mattpocock/skills",
+      "stars": 345132,
+      "language": "Shell"
+    },
+    {
+      "id": 21289110,
+      "name": "vinta/awesome-python",
+      "stars": 339517,
+      "language": "Python"
+    },
+    {
+      "id": 1073224795,
+      "name": "obra/superpowers",
+      "stars": 336522,
+      "language": "Shell"
+    },
+    {
+      "id": 1136590548,
+      "name": "affaan-m/ECC",
+      "stars": 321429,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1333065091,
+      "name": "deepseek-ai/deepseek-harness",
+      "stars": 293644,
+      "language": "TypeScript"
+    },
+    {
+      "id": 88011908,
+      "name": "practical-tutorials/project-based-learning",
+      "stars": 291391,
+      "language": "Python"
+    },
+    {
+      "id": 177736533,
+      "name": "996icu/996.ICU",
+      "stars": 277229,
+      "language": null
+    },
+    {
+      "id": 1024554267,
+      "name": "NousResearch/hermes-agent",
+      "stars": 270762,
+      "language": "Python"
+    },
+    {
+      "id": 138393139,
+      "name": "trimstray/the-book-of-secret-knowledge",
+      "stars": 265345,
+      "language": null
+    },
+    {
+      "id": 2325298,
+      "name": "torvalds/linux",
+      "stars": 257725,
+      "language": "C"
+    },
+    {
+      "id": 10270250,
+      "name": "react/react",
+      "stars": 252539,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1142983825,
+      "name": "multica-ai/andrej-karpathy-skills",
+      "stars": 240180,
+      "language": null
+    },
+    {
+      "id": 975734319,
+      "name": "anomalyco/opencode",
+      "stars": 232530,
+      "language": "TypeScript"
+    },
+    {
+      "id": 63476337,
+      "name": "TheAlgorithms/Python",
+      "stars": 226763,
+      "language": "Python"
+    },
+    {
+      "id": 787076358,
+      "name": "firecrawl/firecrawl",
+      "stars": 219532,
+      "language": "TypeScript"
+    },
+    {
+      "id": 307260205,
+      "name": "yt-dlp/yt-dlp",
+      "stars": 214784,
+      "language": "Python"
+    },
+    {
+      "id": 193215554,
+      "name": "n8n-io/n8n",
+      "stars": 213893,
+      "language": "TypeScript"
+    },
+    {
+      "id": 19415064,
+      "name": "ossu/computer-science",
+      "stars": 212813,
+      "language": "HTML"
+    },
+    {
+      "id": 11730342,
+      "name": "vuejs/vue",
+      "stars": 211905,
+      "language": "TypeScript"
+    },
+    {
+      "id": 808144141,
+      "name": "DigitalPlatDev/FreeDomain",
+      "stars": 210884,
+      "language": "Markdown"
+    },
+    {
+      "id": 1266797999,
+      "name": "DietrichGebert/ponytail",
+      "stars": 209580,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1061953414,
+      "name": "anthropics/skills",
+      "stars": 207160,
+      "language": "Python"
+    },
+    {
+      "id": 233472199,
+      "name": "massgravel/Microsoft-Activation-Scripts",
+      "stars": 202943,
+      "language": "Batchfile"
+    },
+    {
+      "id": 45717250,
+      "name": "tensorflow/tensorflow",
+      "stars": 201313,
+      "language": "C++"
+    },
+    {
+      "id": 888092115,
+      "name": "microsoft/markitdown",
+      "stars": 201039,
+      "language": "Python"
+    },
+    {
+      "id": 21540759,
+      "name": "avelino/awesome-go",
+      "stars": 199078,
+      "language": "Go"
+    },
+    {
+      "id": 126577260,
+      "name": "trekhleb/javascript-algorithms",
+      "stars": 196763,
+      "language": "JavaScript"
+    },
+    {
+      "id": 41881900,
+      "name": "microsoft/vscode",
+      "stars": 195530,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1197021090,
+      "name": "ultraworkers/claw-code",
+      "stars": 194620,
+      "language": "Rust"
+    },
+    {
+      "id": 58028038,
+      "name": "521xueweihan/HelloGitHub",
+      "stars": 194538,
+      "language": "Python"
+    },
+    {
+      "id": 291137,
+      "name": "ohmyzsh/ohmyzsh",
+      "stars": 191166,
+      "language": "Shell"
+    },
+    {
+      "id": 658928958,
+      "name": "ollama/ollama",
+      "stars": 189908,
+      "language": "Go"
+    },
+    {
+      "id": 614765452,
+      "name": "Significant-Gravitas/AutoGPT",
+      "stars": 188466,
+      "language": "Python"
+    },
+    {
+      "id": 123458551,
+      "name": "jackfrued/Python-100-Days",
+      "stars": 188193,
+      "language": "Jupyter Notebook"
+    },
+    {
+      "id": 121395510,
+      "name": "CyC2018/CS-Notes",
+      "stars": 186697,
+      "language": "JavaScript"
+    },
+    {
+      "id": 14440270,
+      "name": "getify/You-Dont-Know-JS",
+      "stars": 184842,
+      "language": null
+    },
+    {
+      "id": 31792824,
+      "name": "flutter/flutter",
+      "stars": 181591,
+      "language": "Dart"
+    },
+    {
+      "id": 574523116,
+      "name": "f/prompts.chat",
+      "stars": 179868,
+      "language": "MDX"
+    },
+    {
+      "id": 1062897,
+      "name": "github/gitignore",
+      "stars": 176508,
+      "language": null
+    },
+    {
+      "id": 1183888342,
+      "name": "stablyai/orca",
+      "stars": 176174,
+      "language": "TypeScript"
+    },
+    {
+      "id": 2126244,
+      "name": "twbs/bootstrap",
+      "stars": 175189,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1075372545,
+      "name": "msitarzewski/agency-agents",
+      "stars": 174274,
+      "language": "Shell"
+    },
+    {
+      "id": 155220641,
+      "name": "huggingface/transformers",
+      "stars": 169730,
+      "language": "Python"
+    },
+    {
+      "id": 527591471,
+      "name": "AUTOMATIC1111/stable-diffusion-webui",
+      "stars": 165425,
+      "language": "Python"
+    },
+    {
+      "id": 721767116,
+      "name": "clash-verge-rev/clash-verge-rev",
+      "stars": 163841,
+      "language": "TypeScript"
+    },
+    {
+      "id": 35955666,
+      "name": "jlevy/the-art-of-command-line",
+      "stars": 162950,
+      "language": null
+    },
+    {
+      "id": 626805178,
+      "name": "langgenius/dify",
+      "stars": 162878,
+      "language": "Python"
+    },
+    {
+      "id": 1106996539,
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "stars": 162691,
+      "language": "Python"
+    },
+    {
+      "id": 701547123,
+      "name": "open-webui/open-webui",
+      "stars": 160859,
+      "language": "Svelte"
+    },
+    {
+      "id": 1031912724,
+      "name": "farion1231/cc-switch",
+      "stars": 160593,
+      "language": "Rust"
+    },
+    {
+      "id": 1200597263,
+      "name": "Graphify-Labs/graphify",
+      "stars": 159968,
+      "language": "Python"
+    },
+    {
+      "id": 132464395,
+      "name": "Snailclimb/JavaGuide",
+      "stars": 159854,
+      "language": "JavaScript"
+    },
+    {
+      "id": 937253475,
+      "name": "anthropics/claude-code",
+      "stars": 159019,
+      "language": "TypeScript"
+    },
+    {
+      "id": 599320067,
+      "name": "langflow-ai/langflow",
+      "stars": 157243,
+      "language": "Python"
+    },
+    {
+      "id": 111583593,
+      "name": "Genymobile/scrcpy",
+      "stars": 157139,
+      "language": "C"
+    },
+    {
+      "id": 1042367133,
+      "name": "github/spec-kit",
+      "stars": 155214,
+      "language": "Python"
+    },
+    {
+      "id": 589831718,
+      "name": "Comfy-Org/ComfyUI",
+      "stars": 150947,
+      "language": "Python"
+    },
+    {
+      "id": 552661142,
+      "name": "langchain-ai/langchain",
+      "stars": 150677,
+      "language": "Python"
+    },
+    {
+      "id": 770153867,
+      "name": "harry0703/MoneyPrinterTurbo",
+      "stars": 148843,
+      "language": "Python"
+    },
+    {
+      "id": 6498492,
+      "name": "airbnb/javascript",
+      "stars": 148014,
+      "language": "JavaScript"
+    },
+    {
+      "id": 793375104,
+      "name": "Shubhamsaboo/awesome-llm-apps",
+      "stars": 147669,
+      "language": "Python"
+    },
+    {
+      "id": 157616880,
+      "name": "iptv-org/iptv",
+      "stars": 146475,
+      "language": "TypeScript"
+    },
+    {
+      "id": 32484381,
+      "name": "ripienaar/free-for-dev",
+      "stars": 145343,
+      "language": "HTML"
+    },
+    {
+      "id": 943398999,
+      "name": "x1xhlol/system-prompts-and-models-of-ai-tools",
+      "stars": 145137,
+      "language": null
+    },
+    {
+      "id": 70107786,
+      "name": "vercel/next.js",
+      "stars": 143996,
+      "language": "JavaScript"
+    },
+    {
+      "id": 62607227,
+      "name": "yangshun/tech-interview-handbook",
+      "stars": 143933,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1179264259,
+      "name": "garrytan/gstack",
+      "stars": 143660,
+      "language": "TypeScript"
+    },
+    {
+      "id": 184456251,
+      "name": "microsoft/PowerToys",
+      "stars": 142123,
+      "language": "C"
+    },
+    {
+      "id": 1039520,
+      "name": "ytdl-org/youtube-dl",
+      "stars": 141748,
+      "language": "Python"
+    },
+    {
+      "id": 23096959,
+      "name": "golang/go",
+      "stars": 139452,
+      "language": "Go"
+    },
+    {
+      "id": 1197515131,
+      "name": "VoltAgent/awesome-design-md",
+      "stars": 139276,
+      "language": null
+    },
+    {
+      "id": 612354784,
+      "name": "ggml-org/llama.cpp",
+      "stars": 138849,
+      "language": "C++"
+    },
+    {
+      "id": 965415649,
+      "name": "openai/codex",
+      "stars": 138001,
+      "language": "Rust"
+    },
+    {
+      "id": 231283452,
+      "name": "excalidraw/excalidraw",
+      "stars": 137282,
+      "language": "TypeScript"
+    },
+    {
+      "id": 241576270,
+      "name": "labuladong/fucking-algorithm",
+      "stars": 136149,
+      "language": "Markdown"
+    },
+    {
+      "id": 299354207,
+      "name": "rustdesk/rustdesk",
+      "stars": 134728,
+      "language": "Rust"
+    },
+    {
+      "id": 561730219,
+      "name": "krahets/hello-algo",
+      "stars": 133256,
+      "language": "Python"
+    },
+    {
+      "id": 585146387,
+      "name": "shadcn-ui/ui",
+      "stars": 130441,
+      "language": "TypeScript"
+    },
+    {
+      "id": 112507086,
+      "name": "Chalarangelo/30-seconds-of-code",
+      "stars": 129720,
+      "language": "JavaScript"
+    },
+    {
+      "id": 20580498,
+      "name": "kubernetes/kubernetes",
+      "stars": 128872,
+      "language": "Go"
+    },
+    {
+      "id": 1162099055,
+      "name": "Leonxlnx/taste-skill",
+      "stars": 128414,
+      "language": "JavaScript"
+    },
+    {
+      "id": 55076063,
+      "name": "Hack-with-Github/Awesome-Hacking",
+      "stars": 127943,
+      "language": null
+    },
+    {
+      "id": 29028775,
+      "name": "react/react-native",
+      "stars": 127096,
+      "language": "C++"
+    },
+    {
+      "id": 1035029907,
+      "name": "earendil-works/pi",
+      "stars": 126824,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1201173969,
+      "name": "JuliusBrussee/caveman",
+      "stars": 126247,
+      "language": "Go"
+    },
+    {
+      "id": 1206390571,
+      "name": "debpalash/VoiceStudio",
+      "stars": 126144,
+      "language": "Python"
+    },
+    {
+      "id": 909213664,
+      "name": "TauricResearch/TradingAgents",
+      "stars": 126113,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1097346685,
+      "name": "pbakaus/impeccable",
+      "stars": 125511,
+      "language": "Rust"
+    },
+    {
+      "id": 655806940,
+      "name": "microsoft/generative-ai-for-beginners",
+      "stars": 125239,
+      "language": "Jupyter Notebook"
+    },
+    {
+      "id": 1481116531,
+      "name": "wrong-nebula/sculta",
+      "stars": 18603,
+      "language": "Rust"
+    },
+    {
+      "id": 1459971684,
+      "name": "erkamyaman/rust-anything",
+      "stars": 16211,
+      "language": "Rust"
+    },
+    {
+      "id": 1484590534,
+      "name": "larpcity/larp",
+      "stars": 16176,
+      "language": "HLSL"
+    },
+    {
+      "id": 1461163610,
+      "name": "microsoft/FreeHand",
+      "stars": 10555,
+      "language": "Python"
+    },
+    {
+      "id": 1467035512,
+      "name": "4lwayz/portwatch-vi",
+      "stars": 9181,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1489890511,
+      "name": "tiann/iDroid",
+      "stars": 8478,
+      "language": "C++"
+    },
+    {
+      "id": 1474889702,
+      "name": "nvdriver/nvdriver",
+      "stars": 8086,
+      "language": "Rust"
+    },
+    {
+      "id": 1458720005,
+      "name": "Hut-hzf/ung220z-tool",
+      "stars": 8020,
+      "language": "Python"
+    },
+    {
+      "id": 1466635339,
+      "name": "EL4CTEO/fast-anything",
+      "stars": 7292,
+      "language": "Rust"
+    },
+    {
+      "id": 1460469810,
+      "name": "krisgfx9/Wireless-Device-Battery-Monitor",
+      "stars": 7123,
+      "language": "C++"
+    },
+    {
+      "id": 1480450111,
+      "name": "mxhm11cr/WSM",
+      "stars": 7123,
+      "language": "C++"
+    },
+    {
+      "id": 1471422729,
+      "name": "alesha-pro/llm.asm",
+      "stars": 7067,
+      "language": "Assembly"
+    },
+    {
+      "id": 1471624301,
+      "name": "nexu-io/opengame",
+      "stars": 6728,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1465281397,
+      "name": "AFK-surf/xnulinux",
+      "stars": 6407,
+      "language": "C"
+    },
+    {
+      "id": 1485412935,
+      "name": "HKUDS/Game-Anything",
+      "stars": 6267,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1468649172,
+      "name": "DeadInternetStudios/100x-engineer-skill",
+      "stars": 6222,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1460598165,
+      "name": "WhiteBr1ck/agy-powertools",
+      "stars": 6159,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1463683138,
+      "name": "INK-Q/agy-fast",
+      "stars": 5456,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1460834967,
+      "name": "RMvdesi/obsidian-prism",
+      "stars": 5451,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1473500322,
+      "name": "gary23w/f-ck_data_brokers",
+      "stars": 5441,
+      "language": "Python"
+    },
+    {
+      "id": 1472124387,
+      "name": "Reukix/Reloc",
+      "stars": 5354,
+      "language": "Swift"
+    },
+    {
+      "id": 1491559010,
+      "name": "51bodila/all-uncensored-ai",
+      "stars": 5191,
+      "language": "Python"
+    },
+    {
+      "id": 1471167766,
+      "name": "baidu/Unlimited-SVG",
+      "stars": 4885,
+      "language": "Python"
+    },
+    {
+      "id": 1466035287,
+      "name": "xikhar/papercraft",
+      "stars": 4441,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1470611610,
+      "name": "google/anneal",
+      "stars": 4399,
+      "language": "Lean"
+    },
+    {
+      "id": 1460452633,
+      "name": "pierridotite/mobile-agent-testers",
+      "stars": 4367,
+      "language": "Python"
+    },
+    {
+      "id": 1488329923,
+      "name": "RitOnchain/awesome-claude-trading",
+      "stars": 4364,
+      "language": "Python"
+    },
+    {
+      "id": 1461522454,
+      "name": "Lemxy/WinRust",
+      "stars": 4280,
+      "language": "Rust"
+    },
+    {
+      "id": 1458965512,
+      "name": "margbug01/MyDouyin",
+      "stars": 3859,
+      "language": "Go"
+    },
+    {
+      "id": 1475466497,
+      "name": "Nwflower/Reims-Go",
+      "stars": 3853,
+      "language": "Go"
+    },
+    {
+      "id": 1486230957,
+      "name": "skuza-oss/vodka",
+      "stars": 3832,
+      "language": "HLSL"
+    },
+    {
+      "id": 1479971891,
+      "name": "openai/mcpfs",
+      "stars": 3826,
+      "language": "Rust"
+    },
+    {
+      "id": 1463963309,
+      "name": "iamajmeena/neonclipping",
+      "stars": 3516,
+      "language": "Python"
+    },
+    {
+      "id": 1490501084,
+      "name": "51bodila/quant-trading-math",
+      "stars": 3508,
+      "language": "Python"
+    },
+    {
+      "id": 1460716130,
+      "name": "zheznanohana/nekodrop",
+      "stars": 3437,
+      "language": "C#"
+    },
+    {
+      "id": 1456590729,
+      "name": "opensetlabs/openset-llm",
+      "stars": 3408,
+      "language": "Python"
+    },
+    {
+      "id": 1484743156,
+      "name": "Covex-Code/covex-neuron",
+      "stars": 3403,
+      "language": "Python"
+    },
+    {
+      "id": 1460417668,
+      "name": "sybil-solutions/inference-optimisation-skill",
+      "stars": 3362,
+      "language": "Python"
+    },
+    {
+      "id": 1466700014,
+      "name": "qianyiai/KuroCat",
+      "stars": 3299,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1477558518,
+      "name": "ibelick/skills",
+      "stars": 3055,
+      "language": "Markdown"
+    },
+    {
+      "id": 1471654666,
+      "name": "isaac-btw/AmericasLauncher",
+      "stars": 3036,
+      "language": "C#"
+    },
+    {
+      "id": 1484365786,
+      "name": "MiniMax-AI/MFlashKV",
+      "stars": 3022,
+      "language": "C++"
+    },
+    {
+      "id": 1473445698,
+      "name": "beautifulrem/tdl-next",
+      "stars": 2967,
+      "language": "Rust"
+    },
+    {
+      "id": 1457362196,
+      "name": "CzzzzzzJ/mdldm-maitian",
+      "stars": 2948,
+      "language": "C"
+    },
+    {
+      "id": 1467880545,
+      "name": "Avaneesh-Inamdar/Stream-Tube-Desktop",
+      "stars": 2772,
+      "language": "Rust"
+    },
+    {
+      "id": 1489850156,
+      "name": "Misakago/langcore-live2d-studio",
+      "stars": 2696,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1488556006,
+      "name": "QwenLM/Qwen-SVG",
+      "stars": 2670,
+      "language": null
+    },
+    {
+      "id": 1482853152,
+      "name": "xikhar/pixelcore",
+      "stars": 2595,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1467736489,
+      "name": "clipy-recorder/clipy",
+      "stars": 2546,
+      "language": "Rust"
+    },
+    {
+      "id": 1456823826,
+      "name": "ybblab/Jiumi",
+      "stars": 2542,
+      "language": "Kotlin"
+    },
+    {
+      "id": 1486665636,
+      "name": "sai2fast/zword",
+      "stars": 2541,
+      "language": "Rust"
+    },
+    {
+      "id": 1467519193,
+      "name": "os6/nospeaker",
+      "stars": 2456,
+      "language": "Swift"
+    },
+    {
+      "id": 1459487673,
+      "name": "robbietilton/Editroom",
+      "stars": 2406,
+      "language": "Swift"
+    },
+    {
+      "id": 1463835167,
+      "name": "nihui/h3-ncnn-vulkan",
+      "stars": 2402,
+      "language": "C++"
+    },
+    {
+      "id": 1473475459,
+      "name": "sol1560/Captae",
+      "stars": 2389,
+      "language": "Rust"
+    },
+    {
+      "id": 1457509118,
+      "name": "haziqahmedqasmi/PeakCut",
+      "stars": 2307,
+      "language": "Python"
+    },
+    {
+      "id": 1465531278,
+      "name": "danielwh2/sprite-stacking",
+      "stars": 2288,
+      "language": "HTML"
+    },
+    {
+      "id": 1475098914,
+      "name": "lobomfz/VIctory-xmem",
+      "stars": 2285,
+      "language": "Rust"
+    },
+    {
+      "id": 1465096154,
+      "name": "onekb/OpenUU",
+      "stars": 2135,
+      "language": "Swift"
+    },
+    {
+      "id": 1488390077,
+      "name": "anshpay/simbox",
+      "stars": 2131,
+      "language": "Python"
+    },
+    {
+      "id": 1491482026,
+      "name": "RitOnchain/awesome-free-ai-apis",
+      "stars": 2121,
+      "language": "Python"
+    },
+    {
+      "id": 1471008947,
+      "name": "tyr0nsur/Darner",
+      "stars": 2079,
+      "language": "HLSL"
+    },
+    {
+      "id": 1474301945,
+      "name": "zhojyu/nedo",
+      "stars": 2076,
+      "language": "Python"
+    },
+    {
+      "id": 1477883191,
+      "name": "LumineResearch/Lumine2",
+      "stars": 2052,
+      "language": "Python"
+    },
+    {
+      "id": 1459063723,
+      "name": "joshpuckett/allo",
+      "stars": 2009,
+      "language": "Python"
+    },
+    {
+      "id": 1485318130,
+      "name": "atomsprout/vphone-windows",
+      "stars": 2004,
+      "language": "Swift"
+    },
+    {
+      "id": 1485631459,
+      "name": "QwinkleTee/fastsh",
+      "stars": 2004,
+      "language": "Rust"
+    },
+    {
+      "id": 1475424384,
+      "name": "DEEIX-AI/cpui",
+      "stars": 1990,
+      "language": "Rust"
+    },
+    {
+      "id": 1480724426,
+      "name": "mrnote-ai/MRNote",
+      "stars": 1981,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1456105425,
+      "name": "zephyr4123/snug",
+      "stars": 1962,
+      "language": "Swift"
+    },
+    {
+      "id": 1464795219,
+      "name": "ThreatDefence/agentic-attack-detections",
+      "stars": 1959,
+      "language": "Python"
+    },
+    {
+      "id": 1481287807,
+      "name": "luka0x12/Lyra",
+      "stars": 1956,
+      "language": "Python"
+    },
+    {
+      "id": 1456871094,
+      "name": "Forward-Future/scarlet",
+      "stars": 1929,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1468050164,
+      "name": "wesmar/wsa-next",
+      "stars": 1913,
+      "language": "C++"
+    },
+    {
+      "id": 1467747965,
+      "name": "ferloom/Wireless-Device-Battery-Monitor",
+      "stars": 1898,
+      "language": "Rust"
+    },
+    {
+      "id": 1467247580,
+      "name": "deterministic-machines/deslop-please",
+      "stars": 1839,
+      "language": "Rust"
+    },
+    {
+      "id": 1477035918,
+      "name": "sfumato-ai/tela",
+      "stars": 1817,
+      "language": "C++"
+    },
+    {
+      "id": 1466325515,
+      "name": "omonkeyz/xbox-emulator",
+      "stars": 1816,
+      "language": "Rust"
+    },
+    {
+      "id": 1465547415,
+      "name": "leanprover-community/riemann-hypothesis",
+      "stars": 1771,
+      "language": "Lean"
+    },
+    {
+      "id": 1457598690,
+      "name": "xmz28/CarWithin",
+      "stars": 1693,
+      "language": "Swift"
+    },
+    {
+      "id": 1471593203,
+      "name": "rokartur/rscode",
+      "stars": 1690,
+      "language": "Rust"
+    },
+    {
+      "id": 1459700211,
+      "name": "siliconjungle/shapeshift-labs-ink-studio",
+      "stars": 1678,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1468767195,
+      "name": "zortos293/XSEmu",
+      "stars": 1673,
+      "language": "Rust"
+    },
+    {
+      "id": 1469678325,
+      "name": "linjiejim/ohmwork",
+      "stars": 1663,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1479234983,
+      "name": "paipiange/uncensored-nsfw-ai-zh",
+      "stars": 1632,
+      "language": "HTML"
+    },
+    {
+      "id": 1459252611,
+      "name": "finktheartist/sakuga-vfx",
+      "stars": 1609,
+      "language": "JavaScript"
+    },
+    {
+      "id": 1477787589,
+      "name": "Futureppo/fuck_baidunetdisk",
+      "stars": 1601,
+      "language": "Go"
+    },
+    {
+      "id": 1483386487,
+      "name": "datawhalechina/how-agentic",
+      "stars": 1573,
+      "language": "Python"
+    },
+    {
+      "id": 1483794163,
+      "name": "google-deepmind/formal-papers",
+      "stars": 1558,
+      "language": "Lean"
+    },
+    {
+      "id": 1491626650,
+      "name": "anomalyco/tear",
+      "stars": 1544,
+      "language": "TypeScript"
+    },
+    {
+      "id": 1471111588,
+      "name": "Dgkncn/g1-acq-plus",
+      "stars": 1534,
+      "language": "Python"
+    },
+    {
+      "id": 1470430665,
+      "name": "freedns-my/freedns",
+      "stars": 1477,
+      "language": "PHP"
+    },
+    {
+      "id": 1479797392,
+      "name": "seeARMS/keystone",
+      "stars": 1473,
+      "language": "Python"
+    },
+    {
+      "id": 1487029964,
+      "name": "shengshu-ai/Vidu-S3",
+      "stars": 1469,
+      "language": "Python"
+    },
+    {
+      "id": 1474216799,
+      "name": "gokayfem/glsl-studies",
+      "stars": 1465,
+      "language": "GLSL"
+    },
+    {
+      "id": 1466075841,
+      "name": "sybil-solutions/skill-distill",
+      "stars": 1443,
+      "language": "Python"
+    },
+    {
+      "id": 1486392858,
+      "name": "liebridunin1973/meshmuse",
+      "stars": 1435,
+      "language": null
+    },
+    {
+      "id": 1478572029,
+      "name": "NebuSec/ArtexPot",
+      "stars": 1400,
+      "language": "Python"
+    },
+    {
+      "id": 1489654190,
+      "name": "facebookresearch/universal-brain",
+      "stars": 1389,
+      "language": "Jupyter Notebook"
+    },
+    {
+      "id": 1485453993,
+      "name": "Aditya1404Sal/wasmdroid",
+      "stars": 1367,
+      "language": "JavaScript"
+    }
+  ]
+}
