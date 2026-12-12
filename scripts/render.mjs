@@ -1,6 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { api, copy, github, site } from '../docs/copy.mjs';
+import { descriptionFor } from '../docs/descriptions.mjs';
 import { describeDate, formatChange, rankings, weekBefore } from '../docs/model.mjs';
+import { escapeHtml, rankingRows } from '../docs/rows.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
@@ -9,20 +11,25 @@ const latest = index.weeks[0];
 const prior = latest && index.weeks.find(entry => entry.week === weekBefore(latest.week));
 const snapshotFor = async entry => entry && JSON.parse(await read('docs/data/' + entry.week + '.json'));
 const [current, previous] = await Promise.all([snapshotFor(latest), snapshotFor(prior)]);
-const { total, weekly } = current ? rankings(current, previous) : { total: [], weekly: [] };
+const { hall, weekly } = current ? rankings(current, previous) : { hall: [], weekly: [] };
+const medals = ['🥇', '🥈', '🥉'];
+const markdownText = text => text.replace(/[\r\n]+/g, ' ').replace(/[\\`*_~[\]<>|]/g, '\\$&');
 
 function renderReadme(lang, strings, alternate) {
-  const page = lang === 'ko' ? site + alternatePage('ko') : site;
-  const table = (entries, showChange) => {
-    const header = `| # | ${strings.repository} | ${strings.stars} |`;
-    const align = '| --: | --- | --: |';
+  const page = lang === 'ko' ? site + strings.file : site;
+  const table = (entries, hallOfFame) => {
+    const header = `| # | ${strings.repository} | ${strings.about} | ${strings.stars} |`;
+    const align = '| --: | --- | --- | --: |';
     const rows = entries.map((repo, i) => {
-      const row = `| ${i + 1} | [${repo.name}](https://github.com/${repo.name}) | ${repo.stars.toLocaleString(lang)} |`;
-      return showChange ? row + ' ' + formatChange(repo.change, lang) + ' |' : row;
+      const medal = hallOfFame && medals[i] ? medals[i] + ' ' : '';
+      const name = `[${repo.name}](https://github.com/${repo.name})`;
+      const description = markdownText(descriptionFor(repo, lang)) || '—';
+      const row = `| ${medal}${i + 1} | ${name} | ${description} | ${repo.stars.toLocaleString(lang)} |`;
+      return hallOfFame ? row : row + ' ' + formatChange(repo.change, lang) + ' |';
     });
     return [
-      showChange ? header + ' ' + strings.change + ' |' : header,
-      showChange ? align + ' --: |' : align,
+      hallOfFame ? header : header + ' ' + strings.change + ' |',
+      hallOfFame ? align : align + ' --: |',
       ...rows,
     ].join('\n');
   };
@@ -35,15 +42,15 @@ function renderReadme(lang, strings, alternate) {
     '',
     `[${strings.full}](${page}) · [${strings.otherLanguage}](${alternate.readme})`,
     '',
+    '## 🏆 ' + strings.hallTitle + ' · ' + strings.hall,
+    '',
     current ? `${strings.saved} **${current.collectedAt.slice(0, 10)} UTC**` : strings.loading,
     '',
-    '## ' + strings.top10,
-    '',
-    current ? table(total.slice(0, 10), false) : strings.loading,
+    current ? table(hall, true) : '',
     '',
     '## ' + strings.top5,
     '',
-    gains.length ? table(gains, true) : previous ? strings.noGains : strings.initial,
+    gains.length ? table(gains, false) : previous ? strings.noGains : strings.initial,
     '',
     '## ' + strings.method,
     '',
@@ -56,15 +63,13 @@ function renderReadme(lang, strings, alternate) {
   ].join('\n');
 }
 
-const escape = value => String(value).replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 function alternatePage(lang) {
   return lang === 'ko' ? 'ko.html' : './';
 }
 
 function renderPage(lang, strings, otherLang) {
-  const rows = total.slice(0, 10).map((repo, i) => `
-          <tr><td>${i + 1}</td><th scope="row"><a href="https://github.com/${repo.name}">${repo.name}</a>${repo.language ? `<small>${escape(repo.language)}</small>` : ''}</th><td>${repo.stars.toLocaleString(lang)}</td><td>${formatChange(repo.change, lang)}</td></tr>`).join('');
+  const rows = rankingRows(hall, lang, { hall: true }).join('\n');
+  const title = strings.hallTitle + ' · ' + strings.title;
   const date = current ? describeDate(current.collectedAt, lang) : '';
   const snapshotLink = current ? 'data/' + current.week + '.json' : '';
   return `<!doctype html>
@@ -72,56 +77,73 @@ function renderPage(lang, strings, otherLang) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${escape(strings.description)}">
-  <meta property="og:title" content="${strings.title}">
-  <meta property="og:description" content="${escape(strings.description)}">
+  <meta name="description" content="${escapeHtml(strings.description)}">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${escapeHtml(strings.description)}">
   <link rel="canonical" href="${site}${lang === 'ko' ? 'ko.html' : ''}">
   <link rel="alternate" hreflang="en" href="${site}">
   <link rel="alternate" hreflang="ko" href="${site}ko.html">
   <link rel="alternate" hreflang="x-default" href="${site}">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.mjs"></script>
-  <title>${strings.title}</title>
+  <title>${title}</title>
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
       <nav aria-label="${lang === 'ko' ? '관련 링크' : 'Related links'}">
-        <a href="${github}${lang === 'ko' ? '/blob/main/README.ko.md' : ''}">GitHub</a>
+        <a class="brand" href="${github}${lang === 'ko' ? '/blob/main/README.ko.md' : ''}">${strings.title}</a>
         <a id="language" href="${alternatePage(otherLang)}" hreflang="${otherLang}" lang="${otherLang}">${strings.otherLanguage}</a>
       </nav>
-      <h1>${strings.title}</h1>
-      <p>${escape(strings.description)}</p>
+      <h1>${strings.hallTitle}</h1>
+      <p>${escapeHtml(strings.description)}</p>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap layout">
     <section aria-labelledby="board-title" class="board">
       <div id="filters" class="filters" hidden>
         <div class="boards">
-          <button type="button" id="total" aria-pressed="true">${strings.total}</button>
+          <button type="button" id="hall" aria-pressed="true">${strings.hall}</button>
+          <button type="button" id="total" aria-pressed="false">${strings.total}</button>
           <button type="button" id="weekly" aria-pressed="false">${strings.weekly}</button>
         </div>
         <label>${strings.snapshot}<select id="week"></select></label>
         <label>${strings.search}<input id="search" type="search" placeholder="${strings.placeholder}"></label>
       </div>
       <div class="board-heading">
-        <h2 id="board-title">${strings.top10}</h2>
+        <h2 id="board-title">${strings.hallHeading}</h2>
         <p id="status" role="status">${date ? date + ' UTC' : strings.loading}</p>
       </div>
       <p id="empty" hidden></p>
-      <table id="ranks" aria-labelledby="board-title"${rows ? '' : ' hidden'}>
-        <thead><tr><th scope="col">${strings.rank}</th><th scope="col">${strings.repository}</th><th scope="col">${strings.stars}</th><th scope="col">${strings.change}</th></tr></thead>
-        <tbody>${rows}
+      <table id="ranks" aria-labelledby="board-title"${previous ? '' : ' class="no-baseline"'}${rows ? '' : ' hidden'}>
+        <thead><tr>
+          <th scope="col" class="rank">${strings.rank}</th>
+          <th scope="col" class="repo">${strings.repository}</th>
+          <th scope="col" class="summary">${strings.about}</th>
+          <th scope="col" class="stars">${strings.stars}</th>
+          <th scope="col" class="change">${strings.change}</th>
+        </tr></thead>
+        <tbody>
+${rows}
         </tbody>
       </table>
-      <p class="snapshot"><a id="snapshot" href="${snapshotLink}"${snapshotLink ? '' : ' hidden'}>${strings.download}</a></p>
     </section>
-    <details class="method" id="method">
-      <summary>${strings.method}</summary>
-      <p>${escape(strings.totalScope)} <a href="${api}">GitHub Search API</a></p>
-      <p>${escape(strings.weeklyScope)}</p>
-      <p>${escape(strings.schedule)}</p>
-    </details>
+    <aside class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">${strings.guide}</h2>
+      <dl>
+        <dt>${strings.stars}</dt>
+        <dd>${strings.starDefinition}</dd>
+        <dt>${strings.weekly}</dt>
+        <dd>${strings.changeDefinition}</dd>
+      </dl>
+      <details class="method" id="method">
+        <summary>${strings.method}</summary>
+        <p>${strings.totalScope} <a href="${api}">GitHub Search API</a></p>
+        <p>${strings.weeklyScope}</p>
+        <p>${strings.schedule}</p>
+      </details>
+      <p class="snapshot"><a id="snapshot" href="${snapshotLink}"${snapshotLink ? '' : ' hidden'}>${strings.download}</a></p>
+    </aside>
   </main>
 </body>
 </html>

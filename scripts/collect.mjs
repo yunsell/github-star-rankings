@@ -14,6 +14,14 @@ const headers = {
   ...(token ? { Authorization: 'Bearer ' + token } : {}),
 };
 
+function shortDescription(value) {
+  const text = value?.replace(/https?:\/\/\S+/gu, '').replace(/\s+/gu, ' ').trim();
+  if (!text) return null;
+  const characters = Array.from(text);
+  if (characters.length <= 140) return text;
+  return characters.slice(0, 139).join('').trimEnd() + '…';
+}
+
 async function search(query, limit) {
   const url = new URL('https://api.github.com/search/repositories');
   url.search = new URLSearchParams({
@@ -37,10 +45,14 @@ async function search(query, limit) {
         if (item.private !== false || item.fork !== false || !repositoryName.test(item.full_name)
             || !Number.isSafeInteger(item.id) || item.id <= 0
             || !Number.isSafeInteger(item.stargazers_count) || item.stargazers_count < 0
-            || (typeof item.language !== 'string' && item.language !== null)) {
+            || (typeof item.language !== 'string' && item.language !== null)
+            || (typeof item.description !== 'string' && item.description !== null)) {
           throw new Error('GitHub returned an invalid repository.');
         }
-        return { id: item.id, name: item.full_name, stars: item.stargazers_count, language: item.language };
+        return {
+          id: item.id, name: item.full_name, stars: item.stargazers_count, language: item.language,
+          description: shortDescription(item.description),
+        };
       });
     } catch (error) {
       if (attempt === 2) throw error;

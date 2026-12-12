@@ -1,25 +1,45 @@
 # GitHub 스타 순위
 
-전 세계 공개 GitHub 저장소의 누적 스타 순위와 주간 증감을 확인하고 지난 주 기록을 찾아보세요.
+전 세계 공개 GitHub 저장소의 누적 스타 상위 30개를 한 줄 소개와 함께 보고 주간 증감을 비교하세요.
 
-[전체 순위 및 지난 기록](https://yunsell.github.io/github-star-rankings/ko.html) · [English](README.md)
+[순위 검색 및 지난 기록](https://yunsell.github.io/github-star-rankings/ko.html) · [English](README.md)
+
+## 🏆 명예의 전당 · 상위 30개
 
 집계일 **2026-12-12 UTC**
 
-## 누적 스타 상위 10개
-
-| # | 저장소 | 스타 |
-| --: | --- | --: |
-| 1 | [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | 568,768 |
-| 2 | [sindresorhus/awesome](https://github.com/sindresorhus/awesome) | 551,264 |
-| 3 | [public-apis/public-apis](https://github.com/public-apis/public-apis) | 504,371 |
-| 4 | [morluto/rea](https://github.com/morluto/rea) | 496,806 |
-| 5 | [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | 460,185 |
-| 6 | [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) | 403,657 |
-| 7 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 396,023 |
-| 8 | [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | 380,089 |
-| 9 | [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | 373,714 |
-| 10 | [jwasham/coding-interview-university](https://github.com/jwasham/coding-interview-university) | 365,658 |
+| # | 저장소 | 한 줄 소개 | 스타 |
+| --: | --- | --- | --: |
+| 🥇 1 | [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | Git, 데이터베이스, 운영체제 같은 도구를 직접 만들어 보는 실습 자료. | 568,768 |
+| 🥈 2 | [sindresorhus/awesome](https://github.com/sindresorhus/awesome) | 기술과 관심사별로 정리된 커뮤니티 추천 자료 목록의 모음. | 551,264 |
+| 🥉 3 | [public-apis/public-apis](https://github.com/public-apis/public-apis) | 분야와 인증 요건을 함께 확인할 수 있는 무료 공개 API 목록. | 504,371 |
+| 4 | [morluto/rea](https://github.com/morluto/rea) | 애플리케이션 동작과 컴파일된 프로그램을 분석하는 리버스 엔지니어링 도구. | 496,806 |
+| 5 | [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | 프로그래밍, 웹 개발, 수학, 컴퓨터과학을 무료로 실습하는 교육 과정. | 460,185 |
+| 6 | [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) | 언어와 주제별로 찾아볼 수 있는 무료 프로그래밍 책과 학습 자료. | 403,657 |
+| 7 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 메신저에서 요청을 받아 내 기기의 도구를 사용할 수 있는 개인용 AI 비서. | 396,023 |
+| 8 | [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | 대규모 시스템 설계 개념과 면접 문제, 풀이를 모은 학습 가이드. | 380,089 |
+| 9 | [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | 개발 직무와 기술별로 무엇을 어떤 순서로 배울지 보여주는 로드맵. | 373,714 |
+| 10 | [jwasham/coding-interview-university](https://github.com/jwasham/coding-interview-university) | 컴퓨터과학 기초부터 소프트웨어 엔지니어 면접까지 준비하는 독학 계획. | 365,658 |
+| 11 | [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) | 직접 운영하는 서버에 설치할 수 있는 웹 앱과 네트워크 서비스 목록. | 345,407 |
+| 12 | [mattpocock/skills](https://github.com/mattpocock/skills) | 요구사항을 작업으로 나누거나 테스트 주도 개발을 할 때 쓰는 코딩 에이전트 스킬. | 345,132 |
+| 13 | [vinta/awesome-python](https://github.com/vinta/awesome-python) | 해결하려는 문제에 맞춰 Python 라이브러리, 프레임워크, 도구를 찾는 목록. | 339,517 |
+| 14 | [obra/superpowers](https://github.com/obra/superpowers) | 계획, 테스트 주도 개발, 디버깅, 코드 리뷰를 돕는 코딩 에이전트 워크플로. | 336,522 |
+| 15 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | 코딩 에이전트에 재사용 가능한 스킬, 메모리, 개발 워크플로를 더하는 도구 모음. | 321,429 |
+| 16 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 플러그인으로 AI 에이전트에 도구와 워크플로를 연결하는 DeepSeek 하네스. | 293,644 |
+| 17 | [practical-tutorials/project-based-learning](https://github.com/practical-tutorials/project-based-learning) | 완성된 프로젝트를 직접 만들어 보면서 프로그래밍을 배우는 튜토리얼 모음. | 291,391 |
+| 18 | [996icu/996.ICU](https://github.com/996icu/996.ICU) | 오전 9시부터 오후 9시까지 주 6일 근무하는 ‘996’ 관행을 기록하고 비판하는 프로젝트. | 277,229 |
+| 19 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 작업 기억을 저장하고 재사용할 스킬을 쌓는 Nous Research의 AI 에이전트. | 270,762 |
+| 20 | [trimstray/the-book-of-secret-knowledge](https://github.com/trimstray/the-book-of-secret-knowledge) | 시스템과 네트워크를 다루는 데 참고할 매뉴얼, 치트시트, 도구 모음. | 265,345 |
+| 21 | [torvalds/linux](https://github.com/torvalds/linux) | Linux 커널의 소스 코드 저장소. | 257,725 |
+| 22 | [react/react](https://github.com/react/react) | 컴포넌트를 조합해 사용자 인터페이스를 만드는 JavaScript 라이브러리. | 252,539 |
+| 23 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | Andrej Karpathy가 짚은 LLM 코딩의 반복 실수를 줄이기 위한 에이전트 지침. | 240,180 |
+| 24 | [anomalyco/opencode](https://github.com/anomalyco/opencode) | 터미널, 에디터, 데스크톱 앱에서 코드베이스를 다루는 오픈소스 코딩 에이전트. | 232,530 |
+| 25 | [TheAlgorithms/Python](https://github.com/TheAlgorithms/Python) | 알고리즘을 공부하고 연습할 때 참고할 수 있는 Python 구현 예제. | 226,763 |
+| 26 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | 웹사이트를 크롤링해 페이지를 구조화된 데이터나 Markdown으로 변환하는 API. | 219,532 |
+| 27 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | 지원하는 사이트에서 영상과 오디오를 내려받는 명령줄 도구. | 214,784 |
+| 28 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 서비스를 연결하고 필요할 때 코드를 더해 반복 작업을 자동화하는 시각적 편집기. | 213,893 |
+| 29 | [ossu/computer-science](https://github.com/ossu/computer-science) | 공개 강의를 모아 대학 수준의 컴퓨터과학을 독학할 수 있게 정리한 커리큘럼. | 212,813 |
+| 30 | [vuejs/vue](https://github.com/vuejs/vue) | 웹 UI 프레임워크의 이전 메이저 버전인 Vue 2의 소스 코드 저장소. | 211,905 |
 
 ## 주간 스타 순증 상위 5개
 

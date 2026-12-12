@@ -1,0 +1,31 @@
+import { descriptionFor } from './descriptions.mjs';
+import { formatChange } from './model.mjs';
+
+const awards = ['gold', 'silver', 'bronze'];
+
+export function escapeHtml(value) {
+  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
+export function rankingRows(repositories, lang, { hall = false, query = '' } = {}) {
+  const number = new Intl.NumberFormat(lang);
+  return repositories.flatMap((repo, index) => {
+    const description = descriptionFor(repo, lang);
+    const searchable = [repo.name, repo.language, description].join(' ').toLocaleLowerCase(lang);
+    if (query && !searchable.includes(query)) return [];
+    const name = escapeHtml(repo.name);
+    const summary = escapeHtml(description);
+    const language = repo.language ? `<small class="repo-language">${escapeHtml(repo.language)}</small>` : '';
+    const inline = description ? `<span class="summary-inline" dir="auto">${summary}</span>` : '';
+    const award = hall && awards[index] ? ' class="' + awards[index] + '"' : '';
+    const changeClass = repo.change > 0 ? 'change positive' : 'change';
+    return [`<tr${award}>
+  <td class="rank"><span>${number.format(index + 1)}</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/${name}">${name}</a>${language}${inline}</th>
+  <td class="summary" dir="auto">${summary || '—'}</td>
+  <td class="stars">${number.format(repo.stars)}</td>
+  <td class="${changeClass}">${formatChange(repo.change, lang)}</td>
+</tr>`];
+  });
+}

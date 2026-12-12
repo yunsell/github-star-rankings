@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { rankings, weekBefore, weekOf } from '../docs/model.mjs';
+import { hallLimit, rankings, weekBefore, weekOf } from '../docs/model.mjs';
+import { rankingRows } from '../docs/rows.mjs';
 
 const current = {
   week: '2027-01-04',
@@ -39,4 +40,34 @@ test('waits for a consecutive snapshot before reporting weekly changes', () => {
   const result = rankings(current, { ...prior, week: '2026-12-21' });
   assert.deepEqual(result.weekly, []);
   assert.ok(result.total.every(repo => repo.change === null));
+});
+
+test('uses the 30 highest total-star counts without changing the full ranking', () => {
+  const repositories = Array.from({ length: 35 }, (_, i) => ({ id: i + 1, stars: i * 100 }));
+  const result = rankings({ ...current, topCount: 34, repositories });
+  assert.equal(hallLimit, 30);
+  assert.equal(result.hall.length, hallLimit);
+  assert.equal(result.total.length, 34);
+  assert.deepEqual(result.hall, result.total.slice(0, 30));
+  assert.equal(result.hall[0].id, 34);
+});
+
+test('finds localized descriptions and keeps the original rank in filtered results', () => {
+  const repositories = [
+    { id: 35, name: 'owner/project', stars: 200, change: null },
+    { id: 2325298, name: 'torvalds/linux', language: 'C', stars: 150, change: null },
+  ];
+  const rows = rankingRows(repositories, 'ko', { hall: true, query: '커널' });
+  assert.equal(rows.length, 1);
+  assert.match(rows[0], /class="silver"/);
+  assert.match(rows[0], /<td class="rank"><span>2<\/span>/);
+  assert.match(rows[0], /Linux 커널의 소스 코드 저장소/);
+});
+
+test('escapes the public description when used as a fallback', () => {
+  const [row] = rankingRows([
+    { id: 35, name: 'owner/project', description: '<tool> & guide', stars: 100, change: null },
+  ], 'en');
+  assert.match(row, /&lt;tool&gt; &amp; guide/);
+  assert.doesNotMatch(row, /<tool>/);
 });

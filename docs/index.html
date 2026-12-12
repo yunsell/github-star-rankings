@@ -3,66 +3,282 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the most-starred public GitHub repositories worldwide, compare weekly star changes, and browse past rankings.">
-  <meta property="og:title" content="GitHub Star Rankings">
-  <meta property="og:description" content="Explore the most-starred public GitHub repositories worldwide, compare weekly star changes, and browse past rankings.">
+  <meta name="description" content="Explore the 30 most-starred public GitHub repositories, see what each one does, and compare weekly changes.">
+  <meta property="og:title" content="Hall of Fame · GitHub Star Rankings">
+  <meta property="og:description" content="Explore the 30 most-starred public GitHub repositories, see what each one does, and compare weekly changes.">
   <link rel="canonical" href="https://yunsell.github.io/github-star-rankings/">
   <link rel="alternate" hreflang="en" href="https://yunsell.github.io/github-star-rankings/">
   <link rel="alternate" hreflang="ko" href="https://yunsell.github.io/github-star-rankings/ko.html">
   <link rel="alternate" hreflang="x-default" href="https://yunsell.github.io/github-star-rankings/">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.mjs"></script>
-  <title>GitHub Star Rankings</title>
+  <title>Hall of Fame · GitHub Star Rankings</title>
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
       <nav aria-label="Related links">
-        <a href="https://github.com/yunsell/github-star-rankings">GitHub</a>
+        <a class="brand" href="https://github.com/yunsell/github-star-rankings">GitHub Star Rankings</a>
         <a id="language" href="ko.html" hreflang="ko" lang="ko">한국어</a>
       </nav>
-      <h1>GitHub Star Rankings</h1>
-      <p>Explore the most-starred public GitHub repositories worldwide, compare weekly star changes, and browse past rankings.</p>
+      <h1>Hall of Fame</h1>
+      <p>Explore the 30 most-starred public GitHub repositories, see what each one does, and compare weekly changes.</p>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap layout">
     <section aria-labelledby="board-title" class="board">
       <div id="filters" class="filters" hidden>
         <div class="boards">
-          <button type="button" id="total" aria-pressed="true">Most starred</button>
+          <button type="button" id="hall" aria-pressed="true">Top 30</button>
+          <button type="button" id="total" aria-pressed="false">All 100</button>
           <button type="button" id="weekly" aria-pressed="false">Weekly change</button>
         </div>
         <label>Snapshot (UTC)<select id="week"></select></label>
-        <label>Find a repository<input id="search" type="search" placeholder="Repository, owner, or language"></label>
+        <label>Find a repository<input id="search" type="search" placeholder="Name, language, or description"></label>
       </div>
       <div class="board-heading">
-        <h2 id="board-title">Top 10 most-starred repositories</h2>
+        <h2 id="board-title">Top 30 by total stars</h2>
         <p id="status" role="status">Dec 12, 2026 UTC</p>
       </div>
       <p id="empty" hidden></p>
-      <table id="ranks" aria-labelledby="board-title">
-        <thead><tr><th scope="col">Rank</th><th scope="col">Repository</th><th scope="col">Stars</th><th scope="col">Change</th></tr></thead>
+      <table id="ranks" aria-labelledby="board-title" class="no-baseline">
+        <thead><tr>
+          <th scope="col" class="rank">Rank</th>
+          <th scope="col" class="repo">Repository</th>
+          <th scope="col" class="summary">What it does</th>
+          <th scope="col" class="stars">Stars</th>
+          <th scope="col" class="change">Change</th>
+        </tr></thead>
         <tbody>
-          <tr><td>1</td><th scope="row"><a href="https://github.com/codecrafters-io/build-your-own-x">codecrafters-io/build-your-own-x</a><small>Markdown</small></th><td>568,768</td><td>—</td></tr>
-          <tr><td>2</td><th scope="row"><a href="https://github.com/sindresorhus/awesome">sindresorhus/awesome</a></th><td>551,264</td><td>—</td></tr>
-          <tr><td>3</td><th scope="row"><a href="https://github.com/public-apis/public-apis">public-apis/public-apis</a><small>Python</small></th><td>504,371</td><td>—</td></tr>
-          <tr><td>4</td><th scope="row"><a href="https://github.com/morluto/rea">morluto/rea</a><small>TypeScript</small></th><td>496,806</td><td>—</td></tr>
-          <tr><td>5</td><th scope="row"><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp/freeCodeCamp</a><small>TypeScript</small></th><td>460,185</td><td>—</td></tr>
-          <tr><td>6</td><th scope="row"><a href="https://github.com/EbookFoundation/free-programming-books">EbookFoundation/free-programming-books</a><small>Python</small></th><td>403,657</td><td>—</td></tr>
-          <tr><td>7</td><th scope="row"><a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a><small>TypeScript</small></th><td>396,023</td><td>—</td></tr>
-          <tr><td>8</td><th scope="row"><a href="https://github.com/donnemartin/system-design-primer">donnemartin/system-design-primer</a><small>Python</small></th><td>380,089</td><td>—</td></tr>
-          <tr><td>9</td><th scope="row"><a href="https://github.com/nilbuild/developer-roadmap">nilbuild/developer-roadmap</a><small>TypeScript</small></th><td>373,714</td><td>—</td></tr>
-          <tr><td>10</td><th scope="row"><a href="https://github.com/jwasham/coding-interview-university">jwasham/coding-interview-university</a></th><td>365,658</td><td>—</td></tr>
+<tr class="gold">
+  <td class="rank"><span>1</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/codecrafters-io/build-your-own-x">codecrafters-io/build-your-own-x</a><small class="repo-language">Markdown</small><span class="summary-inline" dir="auto">Learn by building your own versions of tools like Git, databases, and operating systems.</span></th>
+  <td class="summary" dir="auto">Learn by building your own versions of tools like Git, databases, and operating systems.</td>
+  <td class="stars">568,768</td>
+  <td class="change">—</td>
+</tr>
+<tr class="silver">
+  <td class="rank"><span>2</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/sindresorhus/awesome">sindresorhus/awesome</a><span class="summary-inline" dir="auto">An index of community-curated resource lists, organized by topic.</span></th>
+  <td class="summary" dir="auto">An index of community-curated resource lists, organized by topic.</td>
+  <td class="stars">551,264</td>
+  <td class="change">—</td>
+</tr>
+<tr class="bronze">
+  <td class="rank"><span>3</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/public-apis/public-apis">public-apis/public-apis</a><small class="repo-language">Python</small><span class="summary-inline" dir="auto">A directory of free public APIs with categories and access requirements.</span></th>
+  <td class="summary" dir="auto">A directory of free public APIs with categories and access requirements.</td>
+  <td class="stars">504,371</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>4</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/morluto/rea">morluto/rea</a><small class="repo-language">TypeScript</small><span class="summary-inline" dir="auto">A reverse-engineering toolkit for examining application behavior and compiled programs.</span></th>
+  <td class="summary" dir="auto">A reverse-engineering toolkit for examining application behavior and compiled programs.</td>
+  <td class="stars">496,806</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>5</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp/freeCodeCamp</a><small class="repo-language">TypeScript</small><span class="summary-inline" dir="auto">Free, hands-on lessons in programming, web development, math, and computer science.</span></th>
+  <td class="summary" dir="auto">Free, hands-on lessons in programming, web development, math, and computer science.</td>
+  <td class="stars">460,185</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>6</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/EbookFoundation/free-programming-books">EbookFoundation/free-programming-books</a><small class="repo-language">Python</small><span class="summary-inline" dir="auto">Free programming books and learning resources indexed by language and topic.</span></th>
+  <td class="summary" dir="auto">Free programming books and learning resources indexed by language and topic.</td>
+  <td class="stars">403,657</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>7</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a><small class="repo-language">TypeScript</small><span class="summary-inline" dir="auto">A personal AI assistant that connects messaging apps to tools on your devices.</span></th>
+  <td class="summary" dir="auto">A personal AI assistant that connects messaging apps to tools on your devices.</td>
+  <td class="stars">396,023</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>8</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/donnemartin/system-design-primer">donnemartin/system-design-primer</a><small class="repo-language">Python</small><span class="summary-inline" dir="auto">A guide to designing large-scale systems, with interview questions and worked examples.</span></th>
+  <td class="summary" dir="auto">A guide to designing large-scale systems, with interview questions and worked examples.</td>
+  <td class="stars">380,089</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>9</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/nilbuild/developer-roadmap">nilbuild/developer-roadmap</a><small class="repo-language">TypeScript</small><span class="summary-inline" dir="auto">Interactive learning roadmaps for developer roles and technical skills.</span></th>
+  <td class="summary" dir="auto">Interactive learning roadmaps for developer roles and technical skills.</td>
+  <td class="stars">373,714</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>10</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/jwasham/coding-interview-university">jwasham/coding-interview-university</a><span class="summary-inline" dir="auto">A self-study plan for computer science fundamentals and software engineering interviews.</span></th>
+  <td class="summary" dir="auto">A self-study plan for computer science fundamentals and software engineering interviews.</td>
+  <td class="stars">365,658</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>11</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/awesome-selfhosted/awesome-selfhosted">awesome-selfhosted/awesome-selfhosted</a><span class="summary-inline" dir="auto">A catalog of web apps and network services you can host on your own server.</span></th>
+  <td class="summary" dir="auto">A catalog of web apps and network services you can host on your own server.</td>
+  <td class="stars">345,407</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>12</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/mattpocock/skills">mattpocock/skills</a><small class="repo-language">Shell</small><span class="summary-inline" dir="auto">Reusable coding-agent skills for turning requirements into tasks and developing with tests.</span></th>
+  <td class="summary" dir="auto">Reusable coding-agent skills for turning requirements into tasks and developing with tests.</td>
+  <td class="stars">345,132</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>13</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/vinta/awesome-python">vinta/awesome-python</a><small class="repo-language">Python</small><span class="summary-inline" dir="auto">Python libraries, frameworks, and tools grouped by the problem they solve.</span></th>
+  <td class="summary" dir="auto">Python libraries, frameworks, and tools grouped by the problem they solve.</td>
+  <td class="stars">339,517</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>14</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/obra/superpowers">obra/superpowers</a><small class="repo-language">Shell</small><span class="summary-inline" dir="auto">A coding-agent workflow for planning, test-driven development, debugging, and review.</span></th>
+  <td class="summary" dir="auto">A coding-agent workflow for planning, test-driven development, debugging, and review.</td>
+  <td class="stars">336,522</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>15</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/affaan-m/ECC">affaan-m/ECC</a><small class="repo-language">JavaScript</small><span class="summary-inline" dir="auto">A toolkit that adds reusable skills, memory, and workflows to coding agents.</span></th>
+  <td class="summary" dir="auto">A toolkit that adds reusable skills, memory, and workflows to coding agents.</td>
+  <td class="stars">321,429</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>16</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/deepseek-ai/deepseek-harness">deepseek-ai/deepseek-harness</a><small class="repo-language">TypeScript</small><span class="summary-inline" dir="auto">DeepSeek’s plugin-based harness for connecting an AI agent to tools and workflows.</span></th>
+  <td class="summary" dir="auto">DeepSeek’s plugin-based harness for connecting an AI agent to tools and workflows.</td>
+  <td class="stars">293,644</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>17</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/practical-tutorials/project-based-learning">practical-tutorials/project-based-learning</a><small class="repo-language">Python</small><span class="summary-inline" dir="auto">Programming tutorials that teach by building complete projects.</span></th>
+  <td class="summary" dir="auto">Programming tutorials that teach by building complete projects.</td>
+  <td class="stars">291,391</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>18</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/996icu/996.ICU">996icu/996.ICU</a><span class="summary-inline" dir="auto">A community resource documenting and opposing the tech industry’s 996 work schedule.</span></th>
+  <td class="summary" dir="auto">A community resource documenting and opposing the tech industry’s 996 work schedule.</td>
+  <td class="stars">277,229</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>19</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a><small class="repo-language">Python</small><span class="summary-inline" dir="auto">A Nous Research AI agent that retains memories and builds reusable skills over time.</span></th>
+  <td class="summary" dir="auto">A Nous Research AI agent that retains memories and builds reusable skills over time.</td>
+  <td class="stars">270,762</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>20</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/trimstray/the-book-of-secret-knowledge">trimstray/the-book-of-secret-knowledge</a><span class="summary-inline" dir="auto">A reference shelf of manuals, cheat sheets, and tools for systems and networks.</span></th>
+  <td class="summary" dir="auto">A reference shelf of manuals, cheat sheets, and tools for systems and networks.</td>
+  <td class="stars">265,345</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>21</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/torvalds/linux">torvalds/linux</a><small class="repo-language">C</small><span class="summary-inline" dir="auto">The source tree for the Linux kernel.</span></th>
+  <td class="summary" dir="auto">The source tree for the Linux kernel.</td>
+  <td class="stars">257,725</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>22</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/react/react">react/react</a><small class="repo-language">JavaScript</small><span class="summary-inline" dir="auto">A JavaScript library for building component-based user interfaces.</span></th>
+  <td class="summary" dir="auto">A JavaScript library for building component-based user interfaces.</td>
+  <td class="stars">252,539</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>23</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/multica-ai/andrej-karpathy-skills">multica-ai/andrej-karpathy-skills</a><span class="summary-inline" dir="auto">Coding-agent guidelines based on Andrej Karpathy’s observations about common LLM coding mistakes.</span></th>
+  <td class="summary" dir="auto">Coding-agent guidelines based on Andrej Karpathy’s observations about common LLM coding mistakes.</td>
+  <td class="stars">240,180</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>24</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/anomalyco/opencode">anomalyco/opencode</a><small class="repo-language">TypeScript</small><span class="summary-inline" dir="auto">An open-source coding agent for working with a codebase from a terminal, editor, or desktop app.</span></th>
+  <td class="summary" dir="auto">An open-source coding agent for working with a codebase from a terminal, editor, or desktop app.</td>
+  <td class="stars">232,530</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>25</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/TheAlgorithms/Python">TheAlgorithms/Python</a><small class="repo-language">Python</small><span class="summary-inline" dir="auto">Python implementations of algorithms for learning, reference, and practice.</span></th>
+  <td class="summary" dir="auto">Python implementations of algorithms for learning, reference, and practice.</td>
+  <td class="stars">226,763</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>26</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a><small class="repo-language">TypeScript</small><span class="summary-inline" dir="auto">An API for crawling websites and turning pages into structured data or Markdown.</span></th>
+  <td class="summary" dir="auto">An API for crawling websites and turning pages into structured data or Markdown.</td>
+  <td class="stars">219,532</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>27</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp/yt-dlp</a><small class="repo-language">Python</small><span class="summary-inline" dir="auto">A command-line tool that downloads video and audio from supported sites.</span></th>
+  <td class="summary" dir="auto">A command-line tool that downloads video and audio from supported sites.</td>
+  <td class="stars">214,784</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>28</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/n8n-io/n8n">n8n-io/n8n</a><small class="repo-language">TypeScript</small><span class="summary-inline" dir="auto">A visual workflow builder for connecting services and automating tasks with code when needed.</span></th>
+  <td class="summary" dir="auto">A visual workflow builder for connecting services and automating tasks with code when needed.</td>
+  <td class="stars">213,893</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>29</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/ossu/computer-science">ossu/computer-science</a><small class="repo-language">HTML</small><span class="summary-inline" dir="auto">A computer science self-study curriculum assembled from freely accessible courses.</span></th>
+  <td class="summary" dir="auto">A computer science self-study curriculum assembled from freely accessible courses.</td>
+  <td class="stars">212,813</td>
+  <td class="change">—</td>
+</tr>
+<tr>
+  <td class="rank"><span>30</span></td>
+  <th scope="row" class="repo"><a href="https://github.com/vuejs/vue">vuejs/vue</a><small class="repo-language">TypeScript</small><span class="summary-inline" dir="auto">The source repository for Vue 2, the previous major version of the UI framework.</span></th>
+  <td class="summary" dir="auto">The source repository for Vue 2, the previous major version of the UI framework.</td>
+  <td class="stars">211,905</td>
+  <td class="change">—</td>
+</tr>
         </tbody>
       </table>
-      <p class="snapshot"><a id="snapshot" href="data/2026-12-07.json">Snapshot JSON</a></p>
     </section>
-    <details class="method" id="method">
-      <summary>How the rankings work</summary>
-      <p>The total ranking covers the 100 most-starred public, non-fork repositories in GitHub Search. <a href="https://docs.github.com/en/rest/search/search#search-repositories">GitHub Search API</a></p>
-      <p>Weekly change compares star counts for repositories seen in two consecutive weekly snapshots. Each snapshot tracks the global top 100 and up to 100 of the most-starred public, non-fork repositories created in the last 30 UTC calendar days with at least 10 stars.</p>
-      <p>GitHub Actions collects a snapshot on Saturdays at 05:17 UTC. GitHub Search counts reflect its index at collection time.</p>
-    </details>
+    <aside class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">How to read the table</h2>
+      <dl>
+        <dt>Stars</dt>
+        <dd>The number of stars the repository had at the snapshot.</dd>
+        <dt>Weekly change</dt>
+        <dd>Stars gained or lost between two consecutive weekly snapshots. A dash means there is no comparable count.</dd>
+      </dl>
+      <details class="method" id="method">
+        <summary>How the rankings work</summary>
+        <p>The total ranking covers the 100 most-starred public, non-fork repositories in GitHub Search. <a href="https://docs.github.com/en/rest/search/search#search-repositories">GitHub Search API</a></p>
+        <p>Weekly change compares star counts for repositories seen in two consecutive weekly snapshots. Each snapshot tracks the global top 100 and up to 100 of the most-starred public, non-fork repositories created in the last 30 UTC calendar days with at least 10 stars.</p>
+        <p>GitHub Actions collects a snapshot on Saturdays at 05:17 UTC. GitHub Search counts reflect its index at collection time.</p>
+      </details>
+      <p class="snapshot"><a id="snapshot" href="data/2026-12-07.json">Snapshot JSON</a></p>
+    </aside>
   </main>
 </body>
 </html>

@@ -1,6 +1,7 @@
 const weekMs = 7 * 24 * 60 * 60 * 1000;
 
 export const globalLimit = 100;
+export const hallLimit = 30;
 export const recentDays = 30;
 export const recentLimit = 100;
 export const recentMinimumStars = 10;
@@ -30,8 +31,10 @@ export function rankings(current, previous) {
     change: baseline.has(repo.id) ? repo.stars - baseline.get(repo.id) : null,
   }));
 
+  const total = measured.slice(0, current.topCount).sort(compareStars);
   return {
-    total: measured.slice(0, current.topCount).sort(compareStars),
+    hall: total.slice(0, hallLimit),
+    total,
     weekly: measured.filter(repo => repo.change !== null)
       .sort((a, b) => b.change - a.change || compareStars(a, b)),
   };

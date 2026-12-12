@@ -1,5 +1,6 @@
 import { copy } from './copy.mjs';
-import { describeDate, formatChange, rankings, weekBefore } from './model.mjs';
+import { describeDate, rankings, weekBefore } from './model.mjs';
+import { rankingRows } from './rows.mjs';
 
 const lang = document.documentElement.lang;
 const strings = copy[lang];
@@ -14,10 +15,12 @@ const empty = document.querySelector('#empty');
 const table = document.querySelector('#ranks');
 const body = table.tBodies[0];
 const download = document.querySelector('#snapshot');
-const number = new Intl.NumberFormat(lang);
 const initialURL = new URL(location.href);
 const languagePage = new URL(language.href);
-let board = initialURL.searchParams.get('board') === 'weekly' ? 'weekly' : 'total';
+const headings = { hall: strings.hallHeading, total: strings.totalHeading, weekly: strings.weekly };
+const requestedBoard = initialURL.searchParams.get('board');
+let board = Object.hasOwn(headings, requestedBoard) ? requestedBoard
+  : initialURL.searchParams.has('q') ? 'total' : 'hall';
 let weeks;
 let current;
 let previous;
@@ -30,40 +33,19 @@ async function readData(path) {
   return response.json();
 }
 
-function rowFor(repo, rank) {
-  const row = document.createElement('tr');
-  row.insertCell().textContent = number.format(rank);
-  const name = document.createElement('th');
-  name.scope = 'row';
-  const link = document.createElement('a');
-  link.href = 'https://github.com/' + repo.name;
-  link.textContent = repo.name;
-  name.append(link);
-  if (repo.language) {
-    const metadata = document.createElement('small');
-    metadata.textContent = repo.language;
-    name.append(metadata);
-  }
-  row.append(name);
-  row.insertCell().textContent = number.format(repo.stars);
-  const change = row.insertCell();
-  change.textContent = formatChange(repo.change, lang);
-  if (repo.change > 0) change.className = 'positive';
-  return row;
-}
-
 function render() {
-  const query = input.value.trim().toLowerCase();
-  const matched = entries[board].flatMap((repo, i) => (
-    (repo.name + ' ' + (repo.language ?? '')).toLowerCase().includes(query) ? [rowFor(repo, i + 1)] : []
-  ));
-  body.replaceChildren(...matched);
+  const query = input.value.trim();
+  const matched = rankingRows(entries[board], lang, { hall: board === 'hall', query: query.toLocaleLowerCase(lang) });
+  body.innerHTML = matched.join('\n');
+  table.classList.toggle('no-baseline', !previous);
   table.hidden = matched.length === 0;
   empty.hidden = matched.length > 0;
-  const missingBaseline = board === 'weekly' && !previous;
-  empty.textContent = missingBaseline ? strings.initial
-    : entries[board].length === 0 ? strings.noOverlap : strings.noResults;
-  heading.textContent = strings[board];
+  let emptyMessage = board === 'hall' ? strings.noHallResults : strings.noResults;
+  if (board === 'weekly' && !entries.weekly.length) {
+    emptyMessage = previous ? strings.noOverlap : strings.initial;
+  }
+  empty.textContent = emptyMessage;
+  heading.textContent = headings[board];
   status.textContent = describeDate(current.collectedAt, lang) + ' UTC · ' + strings.results(matched.length);
   download.href = 'data/' + current.week + '.json';
   download.hidden = false;
@@ -71,8 +53,8 @@ function render() {
 
   const params = new URLSearchParams();
   if (current.week !== weeks[0].week) params.set('week', current.week);
-  if (board === 'weekly') params.set('board', board);
-  if (input.value.trim()) params.set('q', input.value.trim());
+  if (board !== 'hall' || query) params.set('board', board);
+  if (query) params.set('q', query);
   const pageURL = new URL(location.href);
   pageURL.search = params.toString();
   history.replaceState(null, '', pageURL);
