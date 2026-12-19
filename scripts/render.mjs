@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { api, copy, github, site } from '../docs/copy.mjs';
 import { descriptionFor } from '../docs/descriptions.mjs';
 import { describeDate, formatChange, rankings, weekBefore } from '../docs/model.mjs';
-import { escapeHtml, rankingRows } from '../docs/rows.mjs';
+import { escapeHtml, rankMovement, rankingRows } from '../docs/rows.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
@@ -12,26 +12,37 @@ const prior = latest && index.weeks.find(entry => entry.week === weekBefore(late
 const snapshotFor = async entry => entry && JSON.parse(await read('docs/data/' + entry.week + '.json'));
 const [current, previous] = await Promise.all([snapshotFor(latest), snapshotFor(prior)]);
 const { hall, weekly } = current ? rankings(current, previous) : { hall: [], weekly: [] };
+const hasHallComparison = hall.some(repo => repo.rankChange !== null);
 const medals = ['🥇', '🥈', '🥉'];
 const markdownText = text => text.replace(/[\r\n]+/g, ' ').replace(/[\\`*_~[\]<>|]/g, '\\$&');
 
 function renderReadme(lang, strings, alternate) {
   const page = lang === 'ko' ? site + strings.file : site;
   const table = (entries, hallOfFame) => {
-    const header = `| # | ${strings.repository} | ${strings.about} | ${strings.stars} |`;
-    const align = '| --: | --- | --- | --: |';
+    const showRankChange = hallOfFame && hasHallComparison;
+    const header = ['#', strings.repository, strings.about, strings.stars];
+    const align = ['--:', '---', '---', '--:'];
+    if (showRankChange) {
+      header.splice(1, 0, strings.rankChange);
+      align.splice(1, 0, ':--:');
+    }
+    if (!hallOfFame) {
+      header.push(strings.change);
+      align.push('--:');
+    }
     const rows = entries.map((repo, i) => {
       const medal = hallOfFame && medals[i] ? medals[i] + ' ' : '';
       const name = `[${repo.name}](https://github.com/${repo.name})`;
       const description = markdownText(descriptionFor(repo, lang)) || '—';
-      const row = `| ${medal}${i + 1} | ${name} | ${description} | ${repo.stars.toLocaleString(lang)} |`;
-      return hallOfFame ? row : row + ' ' + formatChange(repo.change, lang) + ' |';
+      const row = [medal + (i + 1), name, description, repo.stars.toLocaleString(lang)];
+      if (showRankChange) {
+        const movement = rankMovement(repo.rankChange, lang);
+        row.splice(1, 0, movement.tone === 'same' ? movement.text : '**' + movement.text + '**');
+      }
+      if (!hallOfFame) row.push(formatChange(repo.change, lang));
+      return row;
     });
-    return [
-      hallOfFame ? header : header + ' ' + strings.change + ' |',
-      hallOfFame ? align : align + ' --: |',
-      ...rows,
-    ].join('\n');
+    return [header, align, ...rows].map(row => '| ' + row.join(' | ') + ' |').join('\n');
   };
 
   const gains = weekly.filter(repo => repo.change > 0).slice(0, 5);
@@ -46,6 +57,7 @@ function renderReadme(lang, strings, alternate) {
     '',
     current ? `${strings.saved} **${current.collectedAt.slice(0, 10)} UTC**` : strings.loading,
     '',
+    ...(hasHallComparison ? [strings.rankDefinition, ''] : []),
     current ? table(hall, true) : '',
     '',
     '## ' + strings.top5,
@@ -131,6 +143,8 @@ ${rows}
     <aside class="guide" aria-labelledby="guide-title">
       <h2 id="guide-title">${strings.guide}</h2>
       <dl>
+        <dt>${strings.rankChange}</dt>
+        <dd>${strings.rankDefinition}</dd>
         <dt>${strings.stars}</dt>
         <dd>${strings.starDefinition}</dd>
         <dt>${strings.weekly}</dt>

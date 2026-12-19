@@ -23,17 +23,27 @@ export function compareStars(a, b) {
 }
 
 export function rankings(current, previous) {
-  const baseline = previous?.week === weekBefore(current.week)
-    ? new Map(previous.repositories.map(repo => [repo.id, repo.stars]))
-    : new Map();
+  const prior = previous?.week === weekBefore(current.week) ? previous : null;
+  const baseline = new Map(prior?.repositories.map(repo => [repo.id, repo.stars]));
   const measured = current.repositories.map(repo => ({
     ...repo,
     change: baseline.has(repo.id) ? repo.stars - baseline.get(repo.id) : null,
   }));
 
   const total = measured.slice(0, current.topCount).sort(compareStars);
+  const priorHall = prior?.repositories.slice(0, prior.topCount).sort(compareStars).slice(0, hallLimit) ?? [];
+  const priorRanks = new Map(priorHall.map((repo, index) => [repo.id, index + 1]));
+  const hall = total.slice(0, hallLimit).map((repo, index) => {
+    let rankChange = null;
+    if (prior) {
+      const priorRank = priorRanks.get(repo.id);
+      rankChange = priorRank === undefined ? 'new' : priorRank - (index + 1);
+    }
+    return { ...repo, rankChange };
+  });
+
   return {
-    hall: total.slice(0, hallLimit),
+    hall,
     total,
     weekly: measured.filter(repo => repo.change !== null)
       .sort((a, b) => b.change - a.change || compareStars(a, b)),

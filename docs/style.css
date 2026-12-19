@@ -14,6 +14,16 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 [hidden] { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 a { color: var(--plum); text-underline-offset: 0.2em; }
 :focus-visible { outline: 3px solid #a46532; outline-offset: 3px; }
 .wrap { width: min(76rem, 100% - clamp(1rem, 5vw, 5rem)); margin-inline: auto; }
@@ -120,6 +130,7 @@ th, td {
 thead { color: var(--muted); background: #eee4d5; font-size: 0.84rem; }
 .rank { width: 2.55rem; text-align: center; }
 .stars, .change { text-align: right; white-space: nowrap; }
+thead .change { white-space: normal; }
 .stars { width: 4.7rem; }
 .change { width: 4.5rem; }
 .stars:last-child, .change, .no-baseline .stars { padding-inline-end: 0.55rem; }
@@ -137,20 +148,32 @@ thead { color: var(--muted); background: #eee4d5; font-size: 0.84rem; }
 .gold { background: #fcf0d2; }
 .silver { background: #f0efee; }
 .bronze { background: #faebdf; }
-.rank span {
+.rank-number {
   display: inline-grid;
   width: 1.65rem;
   height: 1.65rem;
   place-items: center;
 }
-:is(.gold, .silver, .bronze) .rank span {
+:is(.gold, .silver, .bronze) .rank-number {
   border: 1px solid currentColor;
   border-radius: 50%;
   font-weight: 750;
 }
-.gold .rank span { color: #704908; background: #f5e0a7; }
-.silver .rank span { color: #434752; background: #e0e0e7; }
-.bronze .rank span { color: #76391b; background: #f1d7c0; }
+.gold .rank-number { color: #704908; background: #f5e0a7; }
+.silver .rank-number { color: #434752; background: #e0e0e7; }
+.bronze .rank-number { color: #76391b; background: #f1d7c0; }
+.rank-movement {
+  display: block;
+  margin-block-start: 0.1rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 750;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.rank-movement.up { color: #255c40; }
+.rank-movement.down { color: #963d2f; }
+.rank-movement.new { color: #794906; }
 .positive { color: #2d5c40; font-weight: 650; }
 
 .guide { align-self: start; border-block-start: 2px solid #aa774a; padding-block-start: 0.75rem; }

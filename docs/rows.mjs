@@ -1,3 +1,4 @@
+import { copy } from './copy.mjs';
 import { descriptionFor } from './descriptions.mjs';
 import { formatChange } from './model.mjs';
 
@@ -6,6 +7,21 @@ const awards = ['gold', 'silver', 'bronze'];
 export function escapeHtml(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
+export function rankMovement(change, lang) {
+  if (change == null) return null;
+  const strings = copy[lang];
+  if (change === 'new') {
+    return { text: strings.newEntry, label: strings.enteredHall, tone: 'new' };
+  }
+  if (change === 0) {
+    return { text: '—', label: strings.sameRank, tone: 'same' };
+  }
+  const places = Math.abs(change);
+  return change > 0
+    ? { text: '▲' + places, label: strings.rankUp(places), tone: 'up' }
+    : { text: '▼' + places, label: strings.rankDown(places), tone: 'down' };
 }
 
 export function rankingRows(repositories, lang, { hall = false, query = '' } = {}) {
@@ -20,8 +36,14 @@ export function rankingRows(repositories, lang, { hall = false, query = '' } = {
     const inline = description ? `<span class="summary-inline" dir="auto">${summary}</span>` : '';
     const award = hall && awards[index] ? ' class="' + awards[index] + '"' : '';
     const changeClass = repo.change > 0 ? 'change positive' : 'change';
+    const movement = hall ? rankMovement(repo.rankChange, lang) : null;
+    const badge = movement ? `
+    <span class="rank-movement ${movement.tone}" title="${escapeHtml(movement.label)}">
+      <span aria-hidden="true">${movement.text}</span>
+      <span class="sr-only">${escapeHtml(movement.label)}</span>
+    </span>` : '';
     return [`<tr${award}>
-  <td class="rank"><span>${number.format(index + 1)}</span></td>
+  <td class="rank"><span class="rank-number">${number.format(index + 1)}</span>${badge}</td>
   <th scope="row" class="repo"><a href="https://github.com/${name}">${name}</a>${language}${inline}</th>
   <td class="summary" dir="auto">${summary || '—'}</td>
   <td class="stars">${number.format(repo.stars)}</td>
