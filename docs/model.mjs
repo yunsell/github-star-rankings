@@ -50,6 +50,18 @@ export function rankings(current, previous) {
   };
 }
 
+export function hallHighlights(hall) {
+  if (hall.every(repo => repo.rankChange == null)) return null;
+  const ranked = hall.map(({ name, rankChange }, index) => ({ name, rankChange, rank: index + 1 }));
+  const risers = ranked.filter(repo => typeof repo.rankChange === 'number' && repo.rankChange > 0);
+  const rise = Math.max(0, ...risers.map(repo => repo.rankChange));
+  return {
+    rise,
+    climbers: risers.filter(repo => repo.rankChange === rise),
+    newcomers: ranked.filter(repo => repo.rankChange === 'new'),
+  };
+}
+
 export function describeDate(timestamp, locale) {
   return new Intl.DateTimeFormat(locale, {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',

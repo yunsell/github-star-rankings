@@ -115,6 +115,29 @@ a { color: var(--plum); text-underline-offset: 0.2em; }
 #status { margin: 0; color: var(--muted); font-size: 0.875rem; }
 #empty { margin: 0; padding: 0.75rem; border-block-start: 1px solid var(--line); }
 
+.hall-highlights {
+  display: grid;
+  margin: 0;
+  border-block-start: 1px solid var(--line);
+  background: #f6ecdc;
+}
+.hall-highlights > div { min-width: 0; padding: 0.65rem 0.75rem; }
+.hall-highlights > div + div { border-block-start: 1px solid var(--line); }
+.hall-highlights dt { color: var(--plum); font-size: 0.84rem; font-weight: 750; }
+.hall-highlights dd { margin: 0.25rem 0 0; font-size: 0.92rem; overflow-wrap: anywhere; }
+.hall-highlights ul { list-style: none; margin: 0; padding: 0; }
+.hall-highlights li + li { margin-block-start: 0.2rem; }
+.hall-highlights a { font-weight: 700; }
+.hall-highlights small { margin-inline-start: 0.25rem; color: var(--muted); white-space: nowrap; }
+.highlight-rise {
+  margin-inline-start: 0.35rem;
+  padding: 0.06rem 0.3rem;
+  border-radius: 0.2rem;
+  background: #e5eddd;
+  color: #255c40;
+  font-variant-numeric: tabular-nums;
+}
+
 table {
   width: 100%;
   table-layout: fixed;
@@ -193,6 +216,9 @@ thead .change { white-space: normal; }
 
 @media (min-width: 43rem) {
   .filters, .board-heading { padding-inline: 0.95rem; }
+  .hall-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hall-highlights > div { padding-inline: 0.95rem; }
+  .hall-highlights > div + div { border-block-start: 0; border-inline-start: 1px solid var(--line); }
   th, td { padding-inline: 0.6rem; }
   .rank { width: 3rem; }
   .stars, .change { width: 5.4rem; }

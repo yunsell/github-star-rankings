@@ -8,7 +8,8 @@ Explore the 30 most-starred public GitHub repositories, see what each one does, 
 
 Recorded on **2026-12-19 UTC**
 
-▲ and ▼ show places gained or lost from last week. NEW marks an entry into the top 30, and — indicates the same rank.
+- **Biggest rank gain** ▲1 · [mattpocock/skills (No. 11)](https://github.com/mattpocock/skills)
+- **New to the top 30** [DietrichGebert/ponytail (No. 28)](https://github.com/DietrichGebert/ponytail)
 
 | # | Rank change | Repository | What it does | Stars |
 | --: | :--: | --- | --- | --: |
@@ -42,6 +43,8 @@ Recorded on **2026-12-19 UTC**
 | 28 | **NEW** | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | A coding-agent skill that favors small changes, reuse, and simpler implementations. | 216,269 |
 | 29 | **▼1** | [n8n-io/n8n](https://github.com/n8n-io/n8n) | A visual workflow builder for connecting services and automating tasks with code when needed. | 214,634 |
 | 30 | **▼1** | [ossu/computer-science](https://github.com/ossu/computer-science) | A computer science self-study curriculum assembled from freely accessible courses. | 213,726 |
+
+▲ and ▼ show places gained or lost from last week. NEW marks an entry into the top 30, and — indicates the same rank.
 
 ## Top 5 weekly star gains
 

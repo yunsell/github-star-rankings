@@ -1,6 +1,6 @@
-import { copy } from './copy.mjs?v=2';
-import { describeDate, rankings, weekBefore } from './model.mjs?v=2';
-import { rankingRows } from './rows.mjs?v=2';
+import { copy } from './copy.mjs?v=3';
+import { describeDate, hallHighlights, rankings, weekBefore } from './model.mjs?v=3';
+import { hallSummaryContent, rankingRows } from './rows.mjs?v=3';
 
 const lang = document.documentElement.lang;
 const strings = copy[lang];
@@ -11,6 +11,7 @@ const input = document.querySelector('#search');
 const language = document.querySelector('#language');
 const status = document.querySelector('#status');
 const heading = document.querySelector('#board-title');
+const highlights = document.querySelector('#hall-highlights');
 const empty = document.querySelector('#empty');
 const table = document.querySelector('#ranks');
 const body = table.tBodies[0];
@@ -46,6 +47,7 @@ function render() {
   }
   empty.textContent = emptyMessage;
   heading.textContent = headings[board];
+  highlights.hidden = board !== 'hall' || highlights.childElementCount === 0;
   status.textContent = describeDate(current.collectedAt, lang) + ' UTC · ' + strings.results(matched.length);
   download.href = 'data/' + current.week + '.json';
   download.hidden = false;
@@ -75,6 +77,7 @@ async function showWeek(entry) {
     ]);
     if (request !== requestId) return;
     entries = rankings(next, prior);
+    highlights.innerHTML = hallSummaryContent(hallHighlights(entries.hall), lang);
     current = next;
     previous = prior;
     weekSelector.value = current.week;

@@ -1,8 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { api, copy, github, site } from '../docs/copy.mjs';
 import { descriptionFor } from '../docs/descriptions.mjs';
-import { describeDate, formatChange, rankings, weekBefore } from '../docs/model.mjs';
-import { escapeHtml, rankMovement, rankingRows } from '../docs/rows.mjs';
+import { describeDate, formatChange, hallHighlights, rankings, weekBefore } from '../docs/model.mjs';
+import { escapeHtml, hallSummaryContent, rankMovement, rankingRows } from '../docs/rows.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
@@ -12,14 +12,27 @@ const prior = latest && index.weeks.find(entry => entry.week === weekBefore(late
 const snapshotFor = async entry => entry && JSON.parse(await read('docs/data/' + entry.week + '.json'));
 const [current, previous] = await Promise.all([snapshotFor(latest), snapshotFor(prior)]);
 const { hall, weekly } = current ? rankings(current, previous) : { hall: [], weekly: [] };
-const hasHallComparison = hall.some(repo => repo.rankChange !== null);
+const highlights = hallHighlights(hall);
 const medals = ['🥇', '🥈', '🥉'];
 const markdownText = text => text.replace(/[\r\n]+/g, ' ').replace(/[\\`*_~[\]<>|]/g, '\\$&');
 
 function renderReadme(lang, strings, alternate) {
   const page = lang === 'ko' ? site + strings.file : site;
+  const summaryLines = [];
+  if (highlights) {
+    const links = repositories => repositories.map(repo =>
+      `[${repo.name} (${strings.placement(repo.rank)})](https://github.com/${repo.name})`).join(' · ');
+    const climb = highlights.rise
+      ? rankMovement(highlights.rise, lang).text + ' · ' + links(highlights.climbers)
+      : strings.noRankRise;
+    summaryLines.push(
+      `- **${strings.biggestRise}** ${climb}`,
+      `- **${strings.enteredHall}** ${links(highlights.newcomers) || strings.noNewEntries}`,
+      '',
+    );
+  }
   const table = (entries, hallOfFame) => {
-    const showRankChange = hallOfFame && hasHallComparison;
+    const showRankChange = hallOfFame && Boolean(highlights);
     const header = ['#', strings.repository, strings.about, strings.stars];
     const align = ['--:', '---', '---', '--:'];
     if (showRankChange) {
@@ -57,9 +70,10 @@ function renderReadme(lang, strings, alternate) {
     '',
     current ? `${strings.saved} **${current.collectedAt.slice(0, 10)} UTC**` : strings.loading,
     '',
-    ...(hasHallComparison ? [strings.rankDefinition, ''] : []),
+    ...summaryLines,
     current ? table(hall, true) : '',
     '',
+    ...(highlights ? [strings.rankDefinition, ''] : []),
     '## ' + strings.top5,
     '',
     gains.length ? table(gains, false) : previous ? strings.noGains : strings.initial,
@@ -96,8 +110,8 @@ function renderPage(lang, strings, otherLang) {
   <link rel="alternate" hreflang="en" href="${site}">
   <link rel="alternate" hreflang="ko" href="${site}ko.html">
   <link rel="alternate" hreflang="x-default" href="${site}">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script type="module" src="app.mjs?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="app.mjs?v=3"></script>
   <title>${title}</title>
 </head>
 <body>
@@ -126,6 +140,7 @@ function renderPage(lang, strings, otherLang) {
         <h2 id="board-title">${strings.hallHeading}</h2>
         <p id="status" role="status">${date ? date + ' UTC' : strings.loading}</p>
       </div>
+      <dl id="hall-highlights" class="hall-highlights"${highlights ? '' : ' hidden'}>${hallSummaryContent(highlights, lang)}</dl>
       <p id="empty" hidden></p>
       <table id="ranks" aria-labelledby="board-title"${previous ? '' : ' class="no-baseline"'}${rows ? '' : ' hidden'}>
         <thead><tr>

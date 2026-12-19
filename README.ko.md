@@ -8,7 +8,8 @@
 
 집계일 **2026-12-19 UTC**
 
-▲와 ▼는 지난주보다 오르거나 내린 계단 수입니다. 신규는 상위 30개 진입, —는 순위 유지를 뜻합니다.
+- **순위 최다 상승** ▲1 · [mattpocock/skills (11위)](https://github.com/mattpocock/skills)
+- **상위 30개 신규 진입** [DietrichGebert/ponytail (28위)](https://github.com/DietrichGebert/ponytail)
 
 | # | 순위 변동 | 저장소 | 한 줄 소개 | 스타 |
 | --: | :--: | --- | --- | --: |
@@ -42,6 +43,8 @@
 | 28 | **신규** | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 코딩 에이전트가 기존 코드와 도구를 재사용하고 수정 범위를 줄이도록 돕는 스킬. | 216,269 |
 | 29 | **▼1** | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 서비스를 연결하고 필요할 때 코드를 더해 반복 작업을 자동화하는 시각적 편집기. | 214,634 |
 | 30 | **▼1** | [ossu/computer-science](https://github.com/ossu/computer-science) | 공개 강의를 모아 대학 수준의 컴퓨터과학을 독학할 수 있게 정리한 커리큘럼. | 213,726 |
+
+▲와 ▼는 지난주보다 오르거나 내린 계단 수입니다. 신규는 상위 30개 진입, —는 순위 유지를 뜻합니다.
 
 ## 주간 스타 순증 상위 5개
 

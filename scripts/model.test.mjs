@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { hallLimit, rankings, weekBefore, weekOf } from '../docs/model.mjs';
+import { hallHighlights, hallLimit, rankings, weekBefore, weekOf } from '../docs/model.mjs';
 import { rankMovement, rankingRows } from '../docs/rows.mjs';
 
 const current = {
@@ -86,6 +86,29 @@ test('formats rank movement in both languages', () => {
   assert.equal(rankMovement('new', 'en').text, 'NEW');
   assert.equal(rankMovement('new', 'ko').text, '신규');
   assert.equal(rankMovement(null, 'en'), null);
+});
+
+test('summarizes tied top risers and every new entry with their current ranks', () => {
+  const highlights = hallHighlights([
+    { name: 'owner/first', rankChange: 4 },
+    { name: 'owner/entrant', rankChange: 'new' },
+    { name: 'owner/tied', rankChange: 4 },
+    { name: 'owner/smaller-rise', rankChange: 1 },
+    { name: 'owner/steady', rankChange: 0 },
+    { name: 'owner/newcomer', rankChange: 'new' },
+  ]);
+  assert.equal(highlights.rise, 4);
+  assert.deepEqual(highlights.climbers.map(repo => repo.rank), [1, 3]);
+  assert.deepEqual(highlights.newcomers.map(repo => repo.rank), [2, 6]);
+});
+
+test('requires a baseline and supports weeks with no risers or newcomers', () => {
+  assert.equal(hallHighlights([{ name: 'owner/project', rankChange: null }]), null);
+  assert.deepEqual(hallHighlights([{ name: 'owner/project', rankChange: 0 }]), {
+    rise: 0,
+    climbers: [],
+    newcomers: [],
+  });
 });
 
 test('finds localized descriptions and keeps the original rank in filtered results', () => {
