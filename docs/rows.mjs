@@ -1,6 +1,6 @@
-import { copy } from './copy.mjs';
+import { copy } from './copy.mjs?v=2';
 import { descriptionFor } from './descriptions.mjs';
-import { formatChange } from './model.mjs';
+import { formatChange } from './model.mjs?v=2';
 
 const awards = ['gold', 'silver', 'bronze'];
 

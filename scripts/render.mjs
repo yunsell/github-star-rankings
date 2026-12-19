@@ -96,8 +96,8 @@ function renderPage(lang, strings, otherLang) {
   <link rel="alternate" hreflang="en" href="${site}">
   <link rel="alternate" hreflang="ko" href="${site}ko.html">
   <link rel="alternate" hreflang="x-default" href="${site}">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.mjs"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="module" src="app.mjs?v=2"></script>
   <title>${title}</title>
 </head>
 <body>

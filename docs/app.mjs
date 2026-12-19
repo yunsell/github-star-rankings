@@ -1,6 +1,6 @@
-import { copy } from './copy.mjs';
-import { describeDate, rankings, weekBefore } from './model.mjs';
-import { rankingRows } from './rows.mjs';
+import { copy } from './copy.mjs?v=2';
+import { describeDate, rankings, weekBefore } from './model.mjs?v=2';
+import { rankingRows } from './rows.mjs?v=2';
 
 const lang = document.documentElement.lang;
 const strings = copy[lang];
