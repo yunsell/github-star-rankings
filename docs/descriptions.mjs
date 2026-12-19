@@ -120,6 +120,30 @@ const descriptions = {
     en: 'The source repository for Vue 2, the previous major version of the UI framework.',
     ko: '웹 UI 프레임워크의 이전 메이저 버전인 Vue 2의 소스 코드 저장소.',
   },
+  1266797999: { // DietrichGebert/ponytail
+    en: 'A coding-agent skill that favors small changes, reuse, and simpler implementations.',
+    ko: '코딩 에이전트가 기존 코드와 도구를 재사용하고 수정 범위를 줄이도록 돕는 스킬.',
+  },
+  1183888342: { // stablyai/orca
+    en: 'A workspace for running multiple coding agents across desktop, mobile, and remote environments.',
+    ko: '데스크톱, 모바일, 원격 환경에서 여러 코딩 에이전트를 실행하고 관리하는 작업 공간.',
+  },
+  1481116531: { // wrong-nebula/sculta
+    en: 'A Rust engine for creating 3D solid models through a command line or MCP.',
+    ko: '명령줄이나 MCP로 3D 솔리드 모델을 만드는 Rust 엔진.',
+  },
+  1471593203: { // rokartur/rscode
+    en: 'A code editor project that rebuilds the Visual Studio Code experience in Rust.',
+    ko: 'Visual Studio Code의 편집 환경을 Rust로 구현하는 코드 에디터 프로젝트.',
+  },
+  1486230957: { // skuza-oss/vodka
+    en: 'A Windows launcher and Direct3D 12 compatibility layer for Xbox Series games.',
+    ko: 'Windows에서 Xbox Series 게임을 실행하기 위한 런처와 Direct3D 12 호환 계층.',
+  },
+  1489890511: { // tiann/iDroid
+    en: 'An experimental app for running iOS on supported Android devices.',
+    ko: '지원하는 Android 기기에서 iOS를 실행하는 실험적 앱.',
+  },
 };
 
 export function descriptionFor(repo, lang) {

@@ -37,7 +37,7 @@
 | 25 | [TheAlgorithms/Python](https://github.com/TheAlgorithms/Python) | 알고리즘을 공부하고 연습할 때 참고할 수 있는 Python 구현 예제. | 226,851 |
 | 26 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | 웹사이트를 크롤링해 페이지를 구조화된 데이터나 Markdown으로 변환하는 API. | 221,826 |
 | 27 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | 지원하는 사이트에서 영상과 오디오를 내려받는 명령줄 도구. | 216,648 |
-| 28 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote. | 216,269 |
+| 28 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 코딩 에이전트가 기존 코드와 도구를 재사용하고 수정 범위를 줄이도록 돕는 스킬. | 216,269 |
 | 29 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 서비스를 연결하고 필요할 때 코드를 더해 반복 작업을 자동화하는 시각적 편집기. | 214,634 |
 | 30 | [ossu/computer-science](https://github.com/ossu/computer-science) | 공개 강의를 모아 대학 수준의 컴퓨터과학을 독학할 수 있게 정리한 커리큘럼. | 213,726 |
 
@@ -45,11 +45,11 @@
 
 | # | 저장소 | 한 줄 소개 | 스타 | 증감 |
 | --: | --- | --- | --: | --: |
-| 1 | [stablyai/orca](https://github.com/stablyai/orca) | Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote… | 195,462 | +19,288 |
-| 2 | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server | 32,666 | +14,063 |
-| 3 | [rokartur/rscode](https://github.com/rokartur/rscode) | Visual Studio Code, rebuilt in Rust | 13,605 | +11,915 |
-| 4 | [skuza-oss/vodka](https://github.com/skuza-oss/vodka) | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: | 14,368 | +10,536 |
-| 5 | [tiann/iDroid](https://github.com/tiann/iDroid) | Open an app. You're in iOS. | 16,618 | +8,140 |
+| 1 | [stablyai/orca](https://github.com/stablyai/orca) | 데스크톱, 모바일, 원격 환경에서 여러 코딩 에이전트를 실행하고 관리하는 작업 공간. | 195,462 | +19,288 |
+| 2 | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | 명령줄이나 MCP로 3D 솔리드 모델을 만드는 Rust 엔진. | 32,666 | +14,063 |
+| 3 | [rokartur/rscode](https://github.com/rokartur/rscode) | Visual Studio Code의 편집 환경을 Rust로 구현하는 코드 에디터 프로젝트. | 13,605 | +11,915 |
+| 4 | [skuza-oss/vodka](https://github.com/skuza-oss/vodka) | Windows에서 Xbox Series 게임을 실행하기 위한 런처와 Direct3D 12 호환 계층. | 14,368 | +10,536 |
+| 5 | [tiann/iDroid](https://github.com/tiann/iDroid) | 지원하는 Android 기기에서 iOS를 실행하는 실험적 앱. | 16,618 | +8,140 |
 
 ## 집계 기준
 
@@ -57,4 +57,4 @@
 
 주간 증감은 연속 두 주에 모두 포함된 저장소의 스타 수를 비교합니다. 누적 상위 100개와 함께 최근 30일(UTC) 안에 생성되고 스타가 10개 이상인 공개 저장소 중 포크를 제외한 스타 상위 최대 100개를 추적합니다.
 
-GitHub Actions가 매주 토요일 14:17(한국 시간)에 집계합니다. 스타 수는 집계 시점의 GitHub 검색 인덱스를 기준으로 합니다.
+GitHub Actions의 실행 예정 시각은 매주 토요일 14:17(한국 시간)입니다. 스타 수는 실제 집계 시점의 GitHub 검색 인덱스를 기준으로 합니다.

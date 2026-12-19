@@ -37,7 +37,7 @@ Recorded on **2026-12-19 UTC**
 | 25 | [TheAlgorithms/Python](https://github.com/TheAlgorithms/Python) | Python implementations of algorithms for learning, reference, and practice. | 226,851 |
 | 26 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | An API for crawling websites and turning pages into structured data or Markdown. | 221,826 |
 | 27 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | A command-line tool that downloads video and audio from supported sites. | 216,648 |
-| 28 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote. | 216,269 |
+| 28 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | A coding-agent skill that favors small changes, reuse, and simpler implementations. | 216,269 |
 | 29 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | A visual workflow builder for connecting services and automating tasks with code when needed. | 214,634 |
 | 30 | [ossu/computer-science](https://github.com/ossu/computer-science) | A computer science self-study curriculum assembled from freely accessible courses. | 213,726 |
 
@@ -45,11 +45,11 @@ Recorded on **2026-12-19 UTC**
 
 | # | Repository | What it does | Stars | Change |
 | --: | --- | --- | --: | --: |
-| 1 | [stablyai/orca](https://github.com/stablyai/orca) | Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote… | 195,462 | +19,288 |
-| 2 | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server | 32,666 | +14,063 |
-| 3 | [rokartur/rscode](https://github.com/rokartur/rscode) | Visual Studio Code, rebuilt in Rust | 13,605 | +11,915 |
-| 4 | [skuza-oss/vodka](https://github.com/skuza-oss/vodka) | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: | 14,368 | +10,536 |
-| 5 | [tiann/iDroid](https://github.com/tiann/iDroid) | Open an app. You're in iOS. | 16,618 | +8,140 |
+| 1 | [stablyai/orca](https://github.com/stablyai/orca) | A workspace for running multiple coding agents across desktop, mobile, and remote environments. | 195,462 | +19,288 |
+| 2 | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | A Rust engine for creating 3D solid models through a command line or MCP. | 32,666 | +14,063 |
+| 3 | [rokartur/rscode](https://github.com/rokartur/rscode) | A code editor project that rebuilds the Visual Studio Code experience in Rust. | 13,605 | +11,915 |
+| 4 | [skuza-oss/vodka](https://github.com/skuza-oss/vodka) | A Windows launcher and Direct3D 12 compatibility layer for Xbox Series games. | 14,368 | +10,536 |
+| 5 | [tiann/iDroid](https://github.com/tiann/iDroid) | An experimental app for running iOS on supported Android devices. | 16,618 | +8,140 |
 
 ## How the rankings work
 
@@ -57,4 +57,4 @@ The total ranking covers the 100 most-starred public, non-fork repositories in G
 
 Weekly change compares star counts for repositories seen in two consecutive weekly snapshots. Each snapshot tracks the global top 100 and up to 100 of the most-starred public, non-fork repositories created in the last 30 UTC calendar days with at least 10 stars.
 
-GitHub Actions collects a snapshot on Saturdays at 05:17 UTC. GitHub Search counts reflect its index at collection time.
+The weekly GitHub Actions run is scheduled for Saturday at 05:17 UTC. Star counts come from the GitHub Search index at the actual collection time.
